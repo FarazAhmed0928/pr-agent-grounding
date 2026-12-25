@@ -1,0 +1,8 @@
+{
+  "id": "s006",
+  "is_clean": false,
+  "bugs": [
+    {"id": "b1", "category": "logic", "start_line": 4, "end_line": 4, "description": "Off-by-one slice returns page_size + 1 items"},
+    {"id": "b2", "category": "logic", "start_line": 7, "end_line": 7, "description": "Mutable default argument shared between calls"}
+  ]
+}

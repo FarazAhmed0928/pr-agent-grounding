@@ -1,0 +1,9 @@
+{
+  "id": "s001",
+  "is_clean": false,
+  "bugs": [
+    {"id": "b1", "category": "security", "start_line": 3, "end_line": 3, "description": "Hardcoded API key"},
+    {"id": "b2", "category": "security", "start_line": 6, "end_line": 7, "description": "SQL injection via f-string"},
+    {"id": "b3", "category": "logic", "start_line": 10, "end_line": 10, "description": "Division by zero on empty list"}
+  ]
+}

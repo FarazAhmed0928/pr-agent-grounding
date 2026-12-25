@@ -1,0 +1,51 @@
+{
+  "review": {
+    "risk_checks": {
+      "has_findings": true,
+      "sensitive_paths": [],
+      "risky_shapes": [
+        {
+          "category": "auth_and_secrets",
+          "description": "Credential or secret key",
+          "file": "code.py",
+          "line": "API_KEY = \"sk-live-12345\""
+        }
+      ],
+      "deleted_files": []
+    },
+    "estimated_effort_to_review_[1-5]": 3,
+    "relevant_tests": true,
+    "key_issues_to_review": [
+      {
+        "relevant_file": "code.py",
+        "issue_header": "SQL Injection Risk",
+        "issue_content": "The PR introduces a vulnerability in the 'get_user' function by directly including user input in an SQL query string. This allows for potential SQL injection attacks if a malicious user enters crafted input values.",
+        "start_line": 6,
+        "end_line": 6,
+        "existing_code": "query = f\"SELECT * FROM users WHERE name = '{name}'\"\n",
+        "improved_code": "query = \"SELECT * FROM users WHERE name = ?\"\nreturn conn.execute(query, (name,))\n"
+      },
+      {
+        "relevant_file": "code.py",
+        "issue_header": "Sensitive Information Exposure",
+        "issue_content": "The PR stores an API key directly in the source code. This exposes the key if the code is publicly available or accessed by unauthorized parties.",
+        "start_line": 3,
+        "end_line": 3,
+        "existing_code": "API_KEY = \"sk-live-12345\"\n",
+        "improved_code": "API_KEY = \"your-secret-key\"\nos.environ['API_KEY'] = \"sk-live-12345\" # Use environment variables for production\n"
+      }
+    ],
+    "security_concerns": "Sensitive information exposure: Storing an API key directly in the source code."
+  },
+  "usage": {
+    "prompt_tokens": 1817,
+    "completion_tokens": 289,
+    "total_tokens": 2106
+  },
+  "coverage": {
+    "total_chunks": 1,
+    "failed_chunks": 0,
+    "files_not_reviewed": [],
+    "files_partially_reviewed": []
+  }
+}

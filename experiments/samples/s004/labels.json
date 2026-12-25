@@ -1,0 +1,9 @@
+{
+  "id": "s004",
+  "is_clean": false,
+  "bugs": [
+    {"id": "b1", "category": "type_api", "start_line": 6, "end_line": 6, "description": "os.path.joinn does not exist"},
+    {"id": "b2", "category": "type_api", "start_line": 8, "end_line": 8, "description": "json.loads called with a file object instead of a string"},
+    {"id": "b3", "category": "type_api", "start_line": 12, "end_line": 12, "description": "int plus str raises TypeError"}
+  ]
+}

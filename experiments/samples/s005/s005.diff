@@ -1,0 +1,20 @@
+diff --git a/code.py b/code.py
+new file mode 100644
+index 00000000..df5fe1a5
+--- /dev/null
++++ b/code.py
+@@ -0,0 +1,14 @@
++import os
++import sys
++import json
++
++
++def ProcessData(data_list, flag):
++    result = []
++    unused_value = 42
++    for item in data_list:
++        if flag == True:
++            result.append(item * 2)
++        else:
++            result.append(item)
++    return result

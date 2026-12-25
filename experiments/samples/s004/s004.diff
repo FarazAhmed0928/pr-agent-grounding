@@ -1,0 +1,18 @@
+diff --git a/code.py b/code.py
+new file mode 100644
+index 00000000..6cad18b9
+--- /dev/null
++++ b/code.py
+@@ -0,0 +1,12 @@
++import json
++import os
++
++
++def load_config(path):
++    full_path = os.path.joinn(os.getcwd(), path)
++    with open(full_path) as handle:
++        return json.loads(handle)
++
++
++def count_items(items):
++    return len(items) + "0"

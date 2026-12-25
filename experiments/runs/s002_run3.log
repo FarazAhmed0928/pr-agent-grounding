@@ -1,0 +1,15 @@
+[32m2026-12-25 14:06:53.576 +05:30[0m | [33m[1mWARNING [0m | [36mpr_agent.custom_merge_loader[0m:[36mload[0m:[36m67[0m - [33m[1mSettings file not found: /Users/faraz/pr-agent-grounding/pr_agent/settings/.secrets.toml. Skipping it.[0m
+[32m2026-12-25 14:06:53.576 +05:30[0m | [33m[1mWARNING [0m | [36mpr_agent.custom_merge_loader[0m:[36mload[0m:[36m67[0m - [33m[1mSettings file not found: /Users/faraz/pr-agent-grounding/pr_agent/settings_prod/.secrets.toml. Skipping it.[0m
+[32m2026-12-25 14:06:53.630 +05:30[0m | [33m[1mWARNING [0m | [36mpr_agent.algo.repo_context[0m:[36m_provider_supports_repo_context[0m:[36m160[0m - [33m[1mrepo_context_files is configured, but PlainDiffGitProvider does not support repository file fetching; skipping repo context[0m
+[32m2026-12-25 14:06:53.631 +05:30[0m | [1mINFO    [0m | [36mpr_agent.commands.pr_reviewer[0m:[36m_run_review[0m:[36m891[0m - [1mReviewing PR: local_diff ...[0m
+[32m2026-12-25 14:06:53.732 +05:30[0m | [1mINFO    [0m | [36mpr_agent.algo.pr_processing[0m:[36mget_pr_diff[0m:[36m279[0m - [1mPR main language: Python[0m
+[32m2026-12-25 14:06:53.732 +05:30[0m | [1mINFO    [0m | [36mpr_agent.algo.pr_processing[0m:[36mget_pr_diff[0m:[36m301[0m - [1mTokens: 1875, total tokens under limit: 32768, returning full diff.[0m
+[32m2026-12-25 14:07:07.638 +05:30[0m | [33m[1mWARNING [0m | [36mpr_agent.algo.utils[0m:[36mload_yaml[0m:[36m1306[0m - [33m[1mInitial failure to parse AI prediction: mapping values are not allowed here
+  in "<unicode string>", line 7, column 59:
+     ... R adds two new utility functions: 'clamp' and 'chunk'. These can ... 
+                                         ^[0m
+[32m2026-12-25 14:07:07.640 +05:30[0m | [31m[1mERROR   [0m | [36mpr_agent.algo.utils[0m:[36mload_yaml[0m:[36m1331[0m - [31m[1mFailed to parse AI prediction after fallbacks[0m
+[32m2026-12-25 14:07:07.640 +05:30[0m | [33m[1mWARNING [0m | [36mpr_agent.algo.pr_processing[0m:[36mretry_with_fallback_models[0m:[36m1002[0m - [33m[1mFailed to generate prediction with ollama/hermes3:8b[0m
+[32m2026-12-25 14:07:07.640 +05:30[0m | [31m[1mERROR   [0m | [36mpr_agent.commands.pr_reviewer[0m:[36m_run_review[0m:[36m1109[0m - [31m[1mFailed to review PR: Failed to generate prediction with any model of ['ollama/hermes3:8b']. Attempts: ollama/hermes3:8b: FallbackEligibleError: model response did not contain a non-empty review mapping[0m
+Failed to review PR
+[32m2026-12-25 14:07:07.641 +05:30[0m | [33m[1mWARNING [0m | [36m__main__[0m:[36mrun[0m:[36m381[0m - [33m[1mCommand reported success but recorded a failure; exiting with an error[0m

@@ -1,0 +1,10 @@
+{
+  "id": "s005",
+  "is_clean": false,
+  "bugs": [
+    {"id": "b1", "category": "style", "start_line": 1, "end_line": 3, "description": "Unused imports os, sys, json"},
+    {"id": "b2", "category": "style", "start_line": 6, "end_line": 6, "description": "Function name ProcessData is not snake_case"},
+    {"id": "b3", "category": "style", "start_line": 8, "end_line": 8, "description": "Unused local variable"},
+    {"id": "b4", "category": "style", "start_line": 10, "end_line": 10, "description": "Comparison to True with =="}
+  ]
+}

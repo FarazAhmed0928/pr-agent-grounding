@@ -1,0 +1,15 @@
+diff --git a/code.py b/code.py
+new file mode 100644
+index 00000000..eedf000f
+--- /dev/null
++++ b/code.py
+@@ -0,0 +1,9 @@
++def paginate(items, page, page_size):
++    start = page * page_size
++    end = start + page_size
++    return items[start:end + 1]
++
++
++def add_tag(tag, tags=[]):
++    tags.append(tag)
++    return tags
