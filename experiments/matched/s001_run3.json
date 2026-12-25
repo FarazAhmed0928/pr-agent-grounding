@@ -1,0 +1,36 @@
+[
+  {
+    "relevant_file": "code.py",
+    "issue_header": "SQL Injection Risk",
+    "issue_content": "The PR introduces a new file 'code.py' that contains an SQLite database query. The query string is directly concatenated into the SQL query using f-string formatting, which can lead to SQL injection vulnerabilities if an attacker-controlled value (e.g., name variable) is used without proper validation and sanitization.",
+    "start_line": 6,
+    "end_line": 6,
+    "existing_code": "query = f\"SELECT * FROM users WHERE name = '{name}'\"\n",
+    "improved_code": "query = \"SELECT * FROM users WHERE name = ?\"\nreturn conn.execute(query, (name,))\n",
+    "location_only": "confirmed",
+    "location_keyword": "confirmed",
+    "three_way": "confirmed",
+    "evidence": [
+      {
+        "tool": "bandit",
+        "line": 6,
+        "rule": "B608",
+        "category": "security",
+        "message": "Possible SQL injection vector through string-based query construction."
+      }
+    ]
+  },
+  {
+    "relevant_file": "code.py",
+    "issue_header": "Sensitive Information Exposure",
+    "issue_content": "The PR introduces a global variable API_KEY that holds an API key string. This sensitive information is directly exposed in the code and could be accidentally committed or leaked.",
+    "start_line": 3,
+    "end_line": 3,
+    "existing_code": "API_KEY = \"sk-live-12345\"\n",
+    "improved_code": "# Move the API key to a secure configuration file or environment variable\napi_key = get_secure_config(\"API_KEY\")\n",
+    "location_only": "unconfirmed",
+    "location_keyword": "unconfirmed",
+    "three_way": "unverifiable",
+    "evidence": []
+  }
+]

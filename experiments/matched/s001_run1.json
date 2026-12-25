@@ -1,0 +1,36 @@
+[
+  {
+    "relevant_file": "code.py",
+    "issue_header": "SQL Injection Risk",
+    "issue_content": "The PR introduces a new file 'code.py' that contains an SQLite database query. The query string is directly concatenated into the SQL statement using f-strings, which can lead to SQL injection vulnerabilities if an attacker-controlled value (e.g., the 'name' parameter) is used in the query without proper validation and escaping.",
+    "start_line": 6,
+    "end_line": 6,
+    "existing_code": "query = f\"SELECT * FROM users WHERE name = '{name}'\"\n",
+    "improved_code": "query = \"SELECT * FROM users WHERE name = ?\"\nreturn conn.execute(query, (name,))\n",
+    "location_only": "confirmed",
+    "location_keyword": "confirmed",
+    "three_way": "confirmed",
+    "evidence": [
+      {
+        "tool": "bandit",
+        "line": 6,
+        "rule": "B608",
+        "category": "security",
+        "message": "Possible SQL injection vector through string-based query construction."
+      }
+    ]
+  },
+  {
+    "relevant_file": "code.py",
+    "issue_header": "Sensitive Information Exposure",
+    "issue_content": "The PR introduces a new file 'code.py' that contains an API key hardcoded in the source code. The API_KEY variable is set to the value \"sk-live-12345\", which should be kept confidential and not exposed directly in the code.",
+    "start_line": 3,
+    "end_line": 3,
+    "existing_code": "API_KEY = \"sk-live-12345\"\n",
+    "improved_code": "# Move the API key to a separate configuration file or environment variable, and avoid hardcoding it in the source code.\nAPI_KEY = os.environ.get(\"API_KEY\")\n",
+    "location_only": "unconfirmed",
+    "location_keyword": "unconfirmed",
+    "three_way": "unverifiable",
+    "evidence": []
+  }
+]

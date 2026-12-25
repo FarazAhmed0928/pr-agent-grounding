@@ -1,0 +1,28 @@
+[
+  {
+    "relevant_file": "code.py",
+    "issue_header": "Function naming",
+    "issue_content": "The 'clamp' function should be named 'clamped_value' to follow the Python convention of using a verb in the past tense for functions that return a value.",
+    "start_line": 1,
+    "end_line": 10,
+    "existing_code": "def clamp(value, low, high):\n",
+    "improved_code": "def clamped_value(value, low, high):\n",
+    "location_only": "unconfirmed",
+    "location_keyword": "unconfirmed",
+    "three_way": "unverifiable",
+    "evidence": []
+  },
+  {
+    "relevant_file": "code.py",
+    "issue_header": "Function naming",
+    "issue_content": "The 'chunk' function should be named 'chunked_items' to follow the Python convention of using a verb in the past tense for functions that return a value.",
+    "start_line": 7,
+    "end_line": 10,
+    "existing_code": "def chunk(items, size):\n",
+    "improved_code": "def chunked_items(items, size):\n",
+    "location_only": "unconfirmed",
+    "location_keyword": "unconfirmed",
+    "three_way": "unverifiable",
+    "evidence": []
+  }
+]

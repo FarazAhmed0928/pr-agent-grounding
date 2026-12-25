@@ -1,0 +1,32 @@
+[
+  {
+    "relevant_file": "code.py",
+    "issue_header": "Possible SQL injection",
+    "issue_content": "The get_user function directly incorporates user input into a SQL query without proper sanitization. This could allow an attacker to inject malicious SQL code and potentially access or manipulate database records.",
+    "start_line": 5,
+    "end_line": 6,
+    "existing_code": "cursor = conn.execute(\"SELECT * FROM users WHERE name = ?\", (name,))",
+    "improved_code": "cursor = conn.execute(\"SELECT * FROM users WHERE name = ? \", (name,))",
+    "location_only": "unconfirmed",
+    "location_keyword": "unconfirmed",
+    "three_way": "unverifiable",
+    "evidence": []
+  },
+  {
+    "relevant_file": "code.py",
+    "issue_header": "Missing error handling for API_KEY",
+    "issue_content": "The get_api_key function assumes that the API_KEY environment variable is always set. If this variable is not set, a RuntimeError is raised but no meaningful error message is provided to the user.",
+    "start_line": 11,
+    "end_line": 12,
+    "existing_code": {
+      "if key is None": "raise RuntimeError(\"API_KEY is not set\")"
+    },
+    "improved_code": {
+      "if key is None": "raise ValueError(\"API_KEY environment variable must be set\")"
+    },
+    "location_only": "unconfirmed",
+    "location_keyword": "unconfirmed",
+    "three_way": "unverifiable",
+    "evidence": []
+  }
+]

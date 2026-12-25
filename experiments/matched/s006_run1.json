@@ -1,0 +1,28 @@
+[
+  {
+    "relevant_file": "code.py",
+    "issue_header": "Potential Off-by-One Error",
+    "issue_content": "The paginate function does not handle the case when there are less than page_size items left at the end of a page. It will return extra items beyond the requested page.",
+    "start_line": 2,
+    "end_line": 4,
+    "existing_code": "start = page * page_size end = start + page_size",
+    "improved_code": "start = page * page_size end = min(start + page_size, len(items))",
+    "location_only": "unconfirmed",
+    "location_keyword": "unconfirmed",
+    "three_way": "unverifiable",
+    "evidence": []
+  },
+  {
+    "relevant_file": "code.py",
+    "issue_header": "Unused Variable",
+    "issue_content": "The variable 'end' in the add_tag function is assigned a value but never used.",
+    "start_line": 3,
+    "end_line": 3,
+    "existing_code": "end = None",
+    "improved_code": "end = None",
+    "location_only": "unconfirmed",
+    "location_keyword": "unconfirmed",
+    "three_way": "refuted",
+    "evidence": []
+  }
+]
