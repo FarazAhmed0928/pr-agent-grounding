@@ -1,0 +1,16 @@
+[
+  {
+    "tool": "pylint",
+    "line": 1,
+    "rule": "unused-import",
+    "category": "style",
+    "message": "Unused import sqlite3"
+  },
+  {
+    "tool": "bandit",
+    "line": 6,
+    "rule": "B608",
+    "category": "security",
+    "message": "Possible SQL injection vector through string-based query construction."
+  }
+]

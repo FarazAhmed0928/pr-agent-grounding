@@ -1,0 +1,4 @@
+astroid==4.4.2
+bandit==1.9.4
+mypy==2.5.0
+pylint==4.2.1

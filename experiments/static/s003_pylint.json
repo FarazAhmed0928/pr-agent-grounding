@@ -1,0 +1,41 @@
+[
+    {
+        "type": "convention",
+        "module": "code",
+        "obj": "",
+        "line": 1,
+        "column": 0,
+        "endLine": null,
+        "endColumn": null,
+        "path": "experiments/samples/s003/code.py",
+        "symbol": "missing-module-docstring",
+        "message": "Missing module docstring",
+        "message-id": "C0114"
+    },
+    {
+        "type": "convention",
+        "module": "code",
+        "obj": "get_user",
+        "line": 4,
+        "column": 0,
+        "endLine": 4,
+        "endColumn": 12,
+        "path": "experiments/samples/s003/code.py",
+        "symbol": "missing-function-docstring",
+        "message": "Missing function or method docstring",
+        "message-id": "C0116"
+    },
+    {
+        "type": "convention",
+        "module": "code",
+        "obj": "get_api_key",
+        "line": 9,
+        "column": 0,
+        "endLine": 9,
+        "endColumn": 15,
+        "path": "experiments/samples/s003/code.py",
+        "symbol": "missing-function-docstring",
+        "message": "Missing function or method docstring",
+        "message-id": "C0116"
+    }
+]

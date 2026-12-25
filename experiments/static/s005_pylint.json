@@ -1,0 +1,93 @@
+[
+    {
+        "type": "convention",
+        "module": "code",
+        "obj": "",
+        "line": 1,
+        "column": 0,
+        "endLine": null,
+        "endColumn": null,
+        "path": "experiments/samples/s005/code.py",
+        "symbol": "missing-module-docstring",
+        "message": "Missing module docstring",
+        "message-id": "C0114"
+    },
+    {
+        "type": "convention",
+        "module": "code",
+        "obj": "ProcessData",
+        "line": 6,
+        "column": 0,
+        "endLine": 6,
+        "endColumn": 15,
+        "path": "experiments/samples/s005/code.py",
+        "symbol": "missing-function-docstring",
+        "message": "Missing function or method docstring",
+        "message-id": "C0116"
+    },
+    {
+        "type": "convention",
+        "module": "code",
+        "obj": "ProcessData",
+        "line": 6,
+        "column": 0,
+        "endLine": 6,
+        "endColumn": 15,
+        "path": "experiments/samples/s005/code.py",
+        "symbol": "invalid-name",
+        "message": "Function name \"ProcessData\" doesn't conform to snake_case naming style",
+        "message-id": "C0103"
+    },
+    {
+        "type": "convention",
+        "module": "code",
+        "obj": "ProcessData",
+        "line": 10,
+        "column": 11,
+        "endLine": 10,
+        "endColumn": 23,
+        "path": "experiments/samples/s005/code.py",
+        "symbol": "singleton-comparison",
+        "message": "Comparison 'flag == True' should be 'flag is True' if checking for the singleton value True, or 'flag' if testing for truthiness",
+        "message-id": "C0121"
+    },
+    {
+        "type": "warning",
+        "module": "code",
+        "obj": "",
+        "line": 1,
+        "column": 0,
+        "endLine": 1,
+        "endColumn": 9,
+        "path": "experiments/samples/s005/code.py",
+        "symbol": "unused-import",
+        "message": "Unused import os",
+        "message-id": "W0611"
+    },
+    {
+        "type": "warning",
+        "module": "code",
+        "obj": "",
+        "line": 2,
+        "column": 0,
+        "endLine": 2,
+        "endColumn": 10,
+        "path": "experiments/samples/s005/code.py",
+        "symbol": "unused-import",
+        "message": "Unused import sys",
+        "message-id": "W0611"
+    },
+    {
+        "type": "warning",
+        "module": "code",
+        "obj": "",
+        "line": 3,
+        "column": 0,
+        "endLine": 3,
+        "endColumn": 11,
+        "path": "experiments/samples/s005/code.py",
+        "symbol": "unused-import",
+        "message": "Unused import json",
+        "message-id": "W0611"
+    }
+]

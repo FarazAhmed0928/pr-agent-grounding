@@ -1,0 +1,30 @@
+[
+  {
+    "tool": "pylint",
+    "line": 6,
+    "rule": "no-member",
+    "category": "type_api",
+    "message": "Module 'posixpath' has no 'joinn' member; maybe 'join'?"
+  },
+  {
+    "tool": "mypy",
+    "line": 6,
+    "rule": "attr-defined",
+    "category": "type_api",
+    "message": "Module has no attribute \"joinn\"; maybe \"join\"?"
+  },
+  {
+    "tool": "mypy",
+    "line": 8,
+    "rule": "arg-type",
+    "category": "type_api",
+    "message": "Argument 1 to \"loads\" has incompatible type \"TextIOWrapper[_WrappedBuffer]\"; expected \"str | bytes | bytearray\""
+  },
+  {
+    "tool": "mypy",
+    "line": 12,
+    "rule": "operator",
+    "category": "type_api",
+    "message": "Unsupported operand types for + (\"int\" and \"str\")"
+  }
+]

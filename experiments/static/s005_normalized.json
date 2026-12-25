@@ -1,0 +1,37 @@
+[
+  {
+    "tool": "pylint",
+    "line": 6,
+    "rule": "invalid-name",
+    "category": "style",
+    "message": "Function name \"ProcessData\" doesn't conform to snake_case naming style"
+  },
+  {
+    "tool": "pylint",
+    "line": 10,
+    "rule": "singleton-comparison",
+    "category": "style",
+    "message": "Comparison 'flag == True' should be 'flag is True' if checking for the singleton value True, or 'flag' if testing for truthiness"
+  },
+  {
+    "tool": "pylint",
+    "line": 1,
+    "rule": "unused-import",
+    "category": "style",
+    "message": "Unused import os"
+  },
+  {
+    "tool": "pylint",
+    "line": 2,
+    "rule": "unused-import",
+    "category": "style",
+    "message": "Unused import sys"
+  },
+  {
+    "tool": "pylint",
+    "line": 3,
+    "rule": "unused-import",
+    "category": "style",
+    "message": "Unused import json"
+  }
+]

@@ -1,0 +1,9 @@
+[
+  {
+    "tool": "pylint",
+    "line": 7,
+    "rule": "dangerous-default-value",
+    "category": "logic",
+    "message": "Dangerous default value [] as argument"
+  }
+]

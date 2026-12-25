@@ -1,0 +1,41 @@
+[
+    {
+        "type": "convention",
+        "module": "code",
+        "obj": "",
+        "line": 1,
+        "column": 0,
+        "endLine": null,
+        "endColumn": null,
+        "path": "experiments/samples/s002/code.py",
+        "symbol": "missing-module-docstring",
+        "message": "Missing module docstring",
+        "message-id": "C0114"
+    },
+    {
+        "type": "convention",
+        "module": "code",
+        "obj": "clamp",
+        "line": 1,
+        "column": 0,
+        "endLine": 1,
+        "endColumn": 9,
+        "path": "experiments/samples/s002/code.py",
+        "symbol": "missing-function-docstring",
+        "message": "Missing function or method docstring",
+        "message-id": "C0116"
+    },
+    {
+        "type": "convention",
+        "module": "code",
+        "obj": "chunk",
+        "line": 7,
+        "column": 0,
+        "endLine": 7,
+        "endColumn": 9,
+        "path": "experiments/samples/s002/code.py",
+        "symbol": "missing-function-docstring",
+        "message": "Missing function or method docstring",
+        "message-id": "C0116"
+    }
+]

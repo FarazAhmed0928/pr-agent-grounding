@@ -1,0 +1,3 @@
+{"file": "experiments/samples/s004/code.py", "line": 6, "column": 16, "end_line": 6, "end_column": 29, "message": "Module has no attribute \"joinn\"; maybe \"join\"?", "hint": null, "code": "attr-defined", "severity": "error"}
+{"file": "experiments/samples/s004/code.py", "line": 8, "column": 26, "end_line": 8, "end_column": 32, "message": "Argument 1 to \"loads\" has incompatible type \"TextIOWrapper[_WrappedBuffer]\"; expected \"str | bytes | bytearray\"", "hint": null, "code": "arg-type", "severity": "error"}
+{"file": "experiments/samples/s004/code.py", "line": 12, "column": 24, "end_line": 12, "end_column": 27, "message": "Unsupported operand types for + (\"int\" and \"str\")", "hint": null, "code": "operator", "severity": "error"}

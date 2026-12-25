@@ -1,0 +1,54 @@
+[
+    {
+        "type": "convention",
+        "module": "code",
+        "obj": "",
+        "line": 1,
+        "column": 0,
+        "endLine": null,
+        "endColumn": null,
+        "path": "experiments/samples/s001/code.py",
+        "symbol": "missing-module-docstring",
+        "message": "Missing module docstring",
+        "message-id": "C0114"
+    },
+    {
+        "type": "convention",
+        "module": "code",
+        "obj": "get_user",
+        "line": 5,
+        "column": 0,
+        "endLine": 5,
+        "endColumn": 12,
+        "path": "experiments/samples/s001/code.py",
+        "symbol": "missing-function-docstring",
+        "message": "Missing function or method docstring",
+        "message-id": "C0116"
+    },
+    {
+        "type": "convention",
+        "module": "code",
+        "obj": "average",
+        "line": 9,
+        "column": 0,
+        "endLine": 9,
+        "endColumn": 11,
+        "path": "experiments/samples/s001/code.py",
+        "symbol": "missing-function-docstring",
+        "message": "Missing function or method docstring",
+        "message-id": "C0116"
+    },
+    {
+        "type": "warning",
+        "module": "code",
+        "obj": "",
+        "line": 1,
+        "column": 0,
+        "endLine": 1,
+        "endColumn": 14,
+        "path": "experiments/samples/s001/code.py",
+        "symbol": "unused-import",
+        "message": "Unused import sqlite3",
+        "message-id": "W0611"
+    }
+]
