@@ -30,3 +30,9 @@ is not allowed. Preferences and "could be nicer" ideas do not count.
 ## 5. Agreement
 Compute Cohen's kappa on the independent judgments BEFORE discussing them.
 Then resolve disagreements and record the final decision.
+
+## 6. Explanation accuracy and reporting
+- Explanation = inaccurate if the stated cause OR consequence is wrong.
+- Main rate: hallucinated findings / all findings.
+- Strict rate: (hallucinated + inaccurate explanation) / all findings.
+- Report unused-code findings separately from other style findings.
