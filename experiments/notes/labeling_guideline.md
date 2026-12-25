@@ -33,6 +33,10 @@ Then resolve disagreements and record the final decision.
 
 ## 6. Explanation accuracy and reporting
 - Explanation = inaccurate if the stated cause OR consequence is wrong.
-- Main rate: hallucinated findings / all findings.
-- Strict rate: (hallucinated + inaccurate explanation) / all findings.
+- Main hallucination rate (HEADLINE): findings matching no real bug
+  / all findings.
+- Strict rate (always reported beside it): (findings matching no real bug
+  + findings with inaccurate explanation) / all findings.
+- Precision, recall and F1 use the main judgment.
 - Report unused-code findings separately from other style findings.
+- Rule chosen after the hand-written pilot, before labeling the benchmark.
