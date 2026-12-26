@@ -1,0 +1,13 @@
+{
+  "id": "g013",
+  "is_clean": false,
+  "bugs": [
+    {
+      "id": "b1",
+      "category": "logic",
+      "start_line": 14,
+      "end_line": 14,
+      "description": "Non-ASCII filenames are destroyed, losing the name and extension"
+    }
+  ]
+}
