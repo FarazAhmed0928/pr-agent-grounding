@@ -1,0 +1,38 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "Here is a Python script using only the standard library (`urllib`, `json`, and `csv`) that downloads JSON data from a URL, extracts selected fields, and writes them to a CSV file.\n\n```python\nimport csv\nimport json\nimport urllib.request\nimport urllib.error\n\n\ndef get_nested_value(record: dict, field_path: str, default=\"\"):\n    \"\"\"Retrieve a value from a dict, supporting dot notation for nested keys.\"\"\"\n    value = record\n    for key in field_path.split(\".\"):\n        if isinstance(value, dict) and key in value:\n            value = value[key]\n        else:\n            return default\n    return value\n\n\ndef json_url_to_csv(url: str, fields: list[str], output_file: str) -> None:\n    \"\"\"Download JSON from a URL and write selected fields to a CSV file.\"\"\"\n    req = urllib.request.Request(\n        url,\n        headers={\"User-Agent\": \"Python-JSON-to-CSV/1.0\"},\n    )\n\n    try:\n        with urllib.request.urlopen(req, timeout=15) as response:\n            charset = response.headers.get_content_charset() or \"utf-8\"\n            data = json.loads(response.read().decode(charset))\n    except urllib.error.URLError as e:\n        raise RuntimeError(f\"Failed to fetch URL: {e}\") from e\n    except json.JSONDecodeError as e:\n        raise ValueError(f\"Response is not valid JSON: {e}\") from e\n\n    # Normalize to a list of records\n    if isinstance(data, dict):\n        records = [data]\n    elif isinstance(data, list):\n        records = data\n    else:\n        raise ValueError(\"Expected JSON object or array of objects.\")\n\n    with open(output_file, mode=\"w\", newline=\"\", encoding=\"utf-8\") as f:\n        writer = csv.DictWriter(f, fieldnames=fields)\n        writer.writeheader()\n\n        for item in records:\n            if not isinstance(item, dict):\n                continue\n            row = {field: get_nested_value(item, field) for field in fields}\n            writer.writerow(row)\n\n    print(f\"Saved {len(records)} rows to {output_file}\")\n\n\nif __name__ == \"__main__\":\n    # Example using a public test API\n    URL = \"https://jsonplaceholder.typicode.com/users\"\n    SELECTED_FIELDS = [\"id\", \"name\", \"email\", \"address.city\", \"company.name\"]\n    OUTPUT_CSV = \"users.csv\"\n\n    json_url_to_csv(URL, SELECTED_FIELDS, OUTPUT_CSV)\n```\n\n### Key Features\n- **Zero external dependencies**: Uses Python's built-in `urllib.request`, `json`, and `csv` modules.\n- **Nested field support**: Use dot notation (e.g., `\"address.city\"`) in `SELECTED_FIELDS` to extract nested JSON values.\n- **Safe defaults**: Missing fields default to an empty string instead of raising a `KeyError`.\n- **Single object or array**: Works whether the endpoint returns a JSON array (`[...]`) or a single JSON object (`{...}`).\n\n### Note for Wrapped APIs\nIf your API wraps the array inside an object key (for example, `{\"results\": [...]}`), extract that list before looping over `records` (e.g., `records = data.get(\"results\", [])`).",
+            "thoughtSignature": "EtoJCtcJAVjVB3ucdmn7lD3UM+koznZXR6BC3CZ/yfY0ZP0Qispv6znxBmwUEBO5BgEDnBTJhDrHr/nZ6HmJc08+Y9Bz2OoJ3GyqROLXPfs2sb3IEPRe4MUfOkz5iRB3XDUn2b9mvL0OSMptILZAjJPK0C7DMPVrqbz/BFKbCmDzAk9WTWipGljR5v8VgInP/YGm/gI1YD6FfP+0AU49BjeWWHSFJLrqEjO/jEzvNlZLe+JG3nYZEY+8JSt2HoS+JCEB5LvzWEN6Gu8FmPQ9vTHmiMhvIt2AAeFXzTNmuVDgr1ICCm/JzcgqUNjlipJ2Nj+gZJ6cV9gS5Pqt3OhRFo1vkLuZ/7yoYLBvsOpmXBmKvCkaafj/kHG2+xeh5ClryQXXesxl01j17HSjWHZcLI5z/LhBQ5VNLcUXxQ0o5DmIDHfM6biquuBTcjlxNekfHsN+lMA8LFDE5g1IxTdYqAz7euP1goeU1ExYkaE7H41qGNtTf2q2QnPemMCVAdSEL6Z8mAyGI5Uso2SjCdnBxih1+EfJN8H5AWlxT0bQqKqHP4J3oE3nTQ7b1nsP0pAvCyEXpA+eaZOG0/iiiLZIwkjDKRbLc0FWfUIx7n2eTOjCNu1SEB+YRwEUdJhu8BWgiSLmP6TYnXfcZYC7m7LvZmTdkvJcU/zVl5+V175Yl700i2+Rzqpzg8Ggrx1sC0sX1JVW6RbHBwE3Ibtf8ANkW2/hyBRSsoAXzIqBMqt+zfuVXsO7x8sykKjiEO9QTFuabSdpBgT0JXUiB0zQmwYeKZs66Psh0D5vES1g2QS212ZjS5qa2cTKFtNfFd4dF5J7eM76l98t0JkwCBdUu+lUlM9vWPb4bD0O55+ZmCj6vigLo1WRTvYiC/tXlJXKLoKBDIU+2s59euLWWYWwTu8i6S5uYs0JOWG3NGclx4dRk1AlDgzO23JUiYAO3ipr7tDF/Pf+lz5tjQ451cbaBLnDlX8CbEn+Vrwp+jwdOVops/oGRpMnQZdtzZhpdozMBnCagUYuLhLRA+fRTexQdAkbBHv8qOYVnVgilpBmLZF+danJJHo1FGYOWKzeeR6jCKv1rJixKT84o60+Vb6+3SaDynH38WSA+8D11DcAVxHo1fVpN1I2+M/ORFFXGGBY3kKiF0VXOOYDvEHSKbq9bSiBX1X2N1Fpu1r8TJLXUJZBZ4GlGfaTeRpxzTEPc+AoycfIk07YvPOcmY6pLidrgXB7TxHFlTnjyhj6el/qOptCUtM0Q+8955VT8bnv4JmiDjeF32aYXUHj9iS8k/FaT3fq2EJ1BZEKPvX16ASDcLaHUR6sZCOgnw402r1JSuCQndyTxGMHsQia6Xg5ReF3YUR6pc5AmBCl8p2HJJBLb+il47uTVtdFnf/9IOhazwdwzC4lJwRRqgN+TM9PvYv8aXuK57wkwqLaKUYj6MHSgDRGVVbl+eoYfHwupHTUpx0IrY+rfUsNp/hUUOiHfBLmekf38u606h/e66pwMTwSCQOqn/xCD4ocXzy2d3DHhtugaipYjg4bajSdwlR2qMsGk0H1OOOiLNsjvyEceDRvYgqj6hv1QsMe20yZQaXDkLE4rGh+hve35YZGS6nShGb5R4LUqtyO4fQuVNz5Dd4jE7wrtkjSI6pgtXz1pHbC0RYN"
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 53,
+    "candidatesTokenCount": 783,
+    "totalTokenCount": 1095,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 53
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 783
+      }
+    ],
+    "thoughtsTokenCount": 259,
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-4-hydrogen",
+  "responseId": "ywIwa-W3IOC84t4Plt2awAw"
+}

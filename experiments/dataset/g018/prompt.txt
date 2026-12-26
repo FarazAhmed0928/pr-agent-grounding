@@ -1,0 +1,1 @@
+Write a Python function that finds and deletes duplicate files in a folder.

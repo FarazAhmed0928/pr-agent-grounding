@@ -1,0 +1,38 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "Here is a clean, memory-efficient Python function that reads a text file line by line and returns the most frequent words using `collections.Counter` and regular expressions:\n\n```python\nimport re\nfrom collections import Counter\nfrom typing import List, Tuple\n\n\ndef most_frequent_words(file_path: str, top_n: int = 10) -> List[Tuple[str, int]]:\n    \"\"\"\n    Counts the most frequent words in a text file.\n\n    Args:\n        file_path: Path to the text file.\n        top_n: Number of most frequent words to return.\n\n    Returns:\n        A list of (word, count) tuples sorted by frequency in descending order.\n    \"\"\"\n    word_counts = Counter()\n    # Matches words (including Unicode characters and internal apostrophes like \"don't\")\n    word_pattern = re.compile(r\"\\b\\w+(?:'\\w+)?\\b\")\n\n    with open(file_path, \"r\", encoding=\"utf-8\") as file:\n        for line in file:\n            words = word_pattern.findall(line.lower())\n            word_counts.update(words)\n\n    return word_counts.most_common(top_n)\n\n\n# Example usage:\nif __name__ == \"__main__\":\n    top_words = most_frequent_words(\"sample.txt\", top_n=5)\n    for word, count in top_words:\n        print(f\"{word}: {count}\")\n```\n\n### Key Details\n* **Case-insensitive:** Converts text to lowercase with `.lower()` so `\"The\"` and `\"the\"` are counted together.\n* **Punctuation handling:** The regex `\\b\\w+(?:'\\w+)?\\b` strips surrounding punctuation while keeping contractions like `\"don't\"` intact.\n* **Memory-efficient:** Iterates through the file line by line instead of reading the entire file into memory at once, making it suitable for large files.",
+            "thoughtSignature": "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"
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 49,
+    "candidatesTokenCount": 434,
+    "totalTokenCount": 1153,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 49
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 434
+      }
+    ],
+    "thoughtsTokenCount": 670,
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-4-hydrogen",
+  "responseId": "QQMwa83MMfnL4t4PxuShyAY"
+}

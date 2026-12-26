@@ -1,0 +1,1 @@
+Write a Python function that calculates a shopping cart total with percentage discounts and tax.

@@ -1,0 +1,38 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "Here is a clean, well-documented Python function that calculates a shopping cart total with validation for inputs:\n\n```python\nfrom typing import Iterable, Mapping\n\n\ndef calculate_cart_total(\n    items: Iterable[Mapping[str, float | int]],\n    discount_percent: float = 0.0,\n    tax_percent: float = 0.0,\n) -> float:\n    \"\"\"\n    Calculate the final total of a shopping cart after discount and tax.\n\n    Args:\n        items: An iterable of item dictionaries, each containing 'price'\n               and optionally 'quantity' (defaults to 1).\n        discount_percent: Percentage discount to apply (0 to 100).\n        tax_percent: Percentage tax rate to apply (>= 0).\n\n    Returns:\n        The final total rounded to 2 decimal places.\n\n    Raises:\n        ValueError: If prices, quantities, discount, or tax values are invalid.\n    \"\"\"\n    if not (0 <= discount_percent <= 100):\n        raise ValueError(\"Discount percentage must be between 0 and 100.\")\n    if tax_percent < 0:\n        raise ValueError(\"Tax percentage cannot be negative.\")\n\n    subtotal = 0.0\n    for item in items:\n        price = item[\"price\"]\n        quantity = item.get(\"quantity\", 1)\n\n        if price < 0 or quantity < 0:\n            raise ValueError(\"Item price and quantity must be non-negative.\")\n\n        subtotal += price * quantity\n\n    # Apply discount before tax\n    discounted_subtotal = subtotal * (1 - discount_percent / 100)\n    total_with_tax = discounted_subtotal * (1 + tax_percent / 100)\n\n    return round(total_with_tax, 2)\n\n\n# Example usage\nif __name__ == \"__main__\":\n    cart = [\n        {\"name\": \"Keyboard\", \"price\": 75.00, \"quantity\": 1},\n        {\"name\": \"Mouse\", \"price\": 25.50, \"quantity\": 2},\n    ]\n\n    # Subtotal: 75.00 + (25.50 * 2) = 126.00\n    # 10% discount: 126.00 * 0.90 = 113.40\n    # 8.25% tax: 113.40 * 1.0825 = 122.7555 -> 122.76\n    total = calculate_cart_total(cart, discount_percent=10, tax_percent=8.25)\n    print(f\"Total: ${total:.2f}\")  # Output: Total: $122.76\n```\n\n### Key Details\n* **Order of operations:** The discount is applied to the subtotal *before* calculating sales tax, which is the standard practice in most regions.\n* **Precision note:** For a production financial application, consider replacing `float` with Python's built-in `decimal.Decimal` (e.g., `Decimal('25.50')`) to avoid floating-point rounding inaccuracies.",
+            "thoughtSignature": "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"
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 50,
+    "candidatesTokenCount": 719,
+    "totalTokenCount": 1365,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 50
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 719
+      }
+    ],
+    "thoughtsTokenCount": 596,
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-4-hydrogen",
+  "responseId": "XgIwa5nXF-Cy694P5uai6Qo"
+}
