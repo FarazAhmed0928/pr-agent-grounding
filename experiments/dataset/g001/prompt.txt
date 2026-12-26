@@ -1,0 +1,1 @@
+Write a Python function that looks up orders in a SQLite database by customer name and status.

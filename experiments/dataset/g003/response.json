@@ -1,0 +1,38 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "Here is a Python function that paginates a sequence of records using 1-based page numbering:\n\n```python\nfrom typing import Sequence, TypeVar\n\nT = TypeVar(\"T\")\n\n\ndef get_page(records: Sequence[T], page: int, page_size: int) -> list[T]:\n    \"\"\"Return a single page of records using 1-based pagination.\n\n    Args:\n        records: The full sequence of records to paginate.\n        page: The 1-based page number to retrieve (must be >= 1).\n        page_size: The maximum number of records per page (must be >= 1).\n\n    Returns:\n        A list containing the records for the requested page, or an empty\n        list if the page is beyond the available records.\n\n    Raises:\n        ValueError: If `page` or `page_size` is less than 1.\n    \"\"\"\n    if page < 1:\n        raise ValueError(\"page must be >= 1\")\n    if page_size < 1:\n        raise ValueError(\"page_size must be >= 1\")\n\n    start = (page - 1) * page_size\n    end = start + page_size\n    return list(records[start:end])\n```\n\n### Example Usage\n\n```python\ndata = [\"a\", \"b\", \"c\", \"d\", \"e\", \"f\", \"g\"]\n\nprint(get_page(data, page=1, page_size=3))  # ['a', 'b', 'c']\nprint(get_page(data, page=2, page_size=3))  # ['d', 'e', 'f']\nprint(get_page(data, page=3, page_size=3))  # ['g']\nprint(get_page(data, page=4, page_size=3))  # []\n```",
+            "thoughtSignature": "EuAHCt0HAVjVB3vIaFoQskiLpNtc3acMfxr9cJXGSLSeRRpHpOR5nhdVkWkuCZTd0nh8gRcBZH2fZzarP9AMJ1ZMs4c2eSIkQ8SC3tqrfUYC8AbTK4bU/Tn++1N4veOMx77p1i+dQ+bfOE1bm5UybvZzL8vJxOZ2okhffiZmVwX5XYthTUx2GIyX3lxdrj7IneLIXqk5YrX9Wtw5W4sPvwgFPeyyT1kiGHll7s2wgZ0SDu3scmJZJRxFqzXkxB47gIaOkeJUxuVTecsf3Sm952vZsOgvO+XCMOs3l/gZVZivKE6p8OcdZK9szC9eDFlAsZM8sHFsu5O1pSaBZ518iGjzmwz2qXZhdPyg9fiuiS0M8hg9OgU5Hey2Uq8eOHo4qK1LV558wMuqJ9QxkB05reKqt78ujDVrxNYhdDdAusdlRoeGy3nm/vJzLYyLZ3xvv4uVqvWd/NYiSjnSvI4BASr+JtsaJ8QxWXU+0dl79XXFL57o/V5x2HXEAYWr+yTDmXRO3aqOu2BF9SBLlz0ifMY6H0ojJ31vDhjdvoA6SrXp9a1B3wTRysYsC8hyc+Oo7/hevsktqhMsfKihsRymLglM/9KvqmwGhu0Ftmm+etWBhL90fg9VQpMpsmGOdtyhxVPDFpTQnmAfuHJiDwmQM7H6Mp/QuofBl1ZjlnBWGV+oclFG0tgoCMKDfMWV2u055s5XWU8HtmRPxw+2eoXTXxu9ZhhYE40waYzovLXbk/xItPA1oZ+cJwR3ELBFPHawecEGs6qXkUCtRDKmOTeWeGAOegDNEjCMIX6EUWXmDxCSQQkOI+7TJ4+1r81UFnax1nqyGgaBlOPBCev7U33uimX8W0bPbkBoexI4+halR/lalDWvl4HOotx5NBM+1rZ/jp+QOakQcAing8IsXSrJ/RLTIuooBDfltxLUhZQmQg314JBYl/JtGO5xPzihMGtI0DQO/sTundyBaVK3c9g1T03VzOHvVxFNQnZ4d9MXZ4ENtAt4mnT7KoMEdZdkJ7cafE5NTeJkVP9Mn7lU5CPnU6XR7mXGN59ZTpdqmWXDPaaiT+K9MmqRA72EiHMVgBgm3aubT9EkDR3Xgc57IGdYhyT1u+/vsuf1KUbd19Rus6fIsmcO+apl6YaHUIJs71rCA0zmrjQ9A8LfdfiIG6Dyo6Nqdhk9ShCthxZWHwx954MVckcWmbxirFO66FyR3B3ksgbfUG40pEEIpu5A6JlwXh2xV3Wg8oRmovqPmvO6jcarGAgwQBW7Yh9jrubMfBLkn6S+cnSbR+5YmmkBLBIzGudlPwotDhumGiP9fpf0NJP+GZM="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 52,
+    "candidatesTokenCount": 419,
+    "totalTokenCount": 672,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 52
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 419
+      }
+    ],
+    "thoughtsTokenCount": 201,
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-4-hydrogen",
+  "responseId": "aU0va_DtG97B694P2ZPMiA8"
+}

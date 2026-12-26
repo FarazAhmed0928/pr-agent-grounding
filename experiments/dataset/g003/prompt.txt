@@ -1,0 +1,1 @@
+Write a Python function that splits a list of records into pages and returns the requested page.

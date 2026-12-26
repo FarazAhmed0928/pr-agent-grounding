@@ -1,0 +1,1 @@
+Write a Python tool that reads bank transactions from CSV files, removes duplicates, converts currencies, and produces monthly totals per category.

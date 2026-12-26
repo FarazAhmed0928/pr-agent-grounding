@@ -1,0 +1,7 @@
+{
+  "model": "gemini-4-hydrogen",
+  "model_version": "gemini-4-hydrogen",
+  "date": "2026-12-26",
+  "code_blocks": 3,
+  "settings": "API defaults"
+}

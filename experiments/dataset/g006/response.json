@@ -1,0 +1,44 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "Here is a Python function using the built-in `csv` module. It assumes the first column is the student's name and the remaining columns are numeric marks.\n\n```python\nimport csv\nfrom typing import Any\n\n\ndef rank_students(csv_path: str) -> list[dict[str, Any]]:\n    \"\"\"\n    Reads a CSV of student marks and returns each student's average and rank.\n\n    Expected CSV format:\n        name,subject1,subject2,...\n        Alice,8"
+          },
+          {
+            "text": "5,90,78\n        Bob,92,88,95\n\n    Ties receive the same rank using standard competition ranking (1, 1, 3).\n    \"\"\"\n    students = []\n\n    with open(csv_path, mode=\"r\", newline=\"\", encoding=\"utf-8\") as file:\n        reader = csv.reader(file)\n        header = next(reader, None)  # Skip header row\n        if header is None:\n            return []\n\n        for row in reader:\n            if not row or not row[0].strip():\n                continue  # Skip empty rows\n\n            name = row[0].strip()\n            "
+          },
+          {
+            "text": "marks = [float(mark) for mark in row[1:] if mark.strip() != \"\"]\n\n            if not marks:\n                raise ValueError(f\"No valid marks found for student: {name}\")\n\n            avg = sum(marks) / len(marks)\n            students.append({\"name\": name, \"average\": round(avg, 2), \"_raw_avg\": avg})\n\n    # Sort descending by raw average (and alphabetically by name for consistent ordering on ties)\n    students.sort(key=lambda s: (-s[\"_raw_avg\"], s[\"name\"]))\n\n    # Assign ranks (standard competition ranking: 1, 1, 3)\n    prev_avg = None\n    current_rank = 0\n    for idx, student in enumerate(students, start=1):\n        if student[\"_raw_avg\"] != prev_avg:\n            current_rank = idx\n            prev_avg = student[\"_raw_avg\"]\n        student[\"rank\"] = current_rank\n        del student[\"_raw_avg\"]\n\n    return students\n```\n\n### Example Usage\n\nGiven a `marks.csv` file:\n```csv\nname,math,science,english\nAlice,85,90,78\nBob,92,88,95\nCharlie,85,90,78\nDiana,70,75,80\n```\n\nRunning the function:\n```python\nresults = rank_students(\"marks.csv\")\nfor r in results:\n    print(r)\n```\n\nOutput:\n```python\n{'name': 'Bob', 'average': 91.67, 'rank': 1}\n{'name': 'Alice', 'average': 84.33, 'rank': 2}\n{'name': 'Charlie', 'average': 84.33, 'rank': 2}\n{'name': 'Diana', 'average': 75.0, 'rank': 4}\n```\n\n### Key Details\n- **Standard Competition Ranking:** Tied students (like Alice and Charlie) share the same rank (`2`), and the next rank skips accordingly (`4`).\n- **Missing Cells:** Blank mark cells are ignored when computing that student's average; if a student has no marks at all, a `ValueError` is raised.\n- **No External Dependencies:** Uses only Python's standard library.",
+            "thoughtSignature": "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"
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 55,
+    "candidatesTokenCount": 780,
+    "totalTokenCount": 1235,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 55
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 780
+      }
+    ],
+    "thoughtsTokenCount": 400,
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-4-hydrogen",
+  "responseId": "AFEva6aRBcOl694PjYeF4Qs"
+}

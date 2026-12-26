@@ -1,0 +1,1 @@
+Write a Python job scheduler that runs shell commands from a JSON file, retries failures with a delay, and logs results.

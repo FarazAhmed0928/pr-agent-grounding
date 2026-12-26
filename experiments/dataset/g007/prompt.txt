@@ -1,0 +1,1 @@
+Write a Python inventory system using SQLite: add products, record sales that reduce stock, and search products by name with sorting by a user-chosen column.

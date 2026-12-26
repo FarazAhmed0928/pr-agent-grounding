@@ -1,0 +1,38 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "Here is a Python function using the built-in `sqlite3` module. It uses a parameterized query to prevent SQL injection and returns the matching rows as a list of dictionaries.\n\n```python\nimport sqlite3\nfrom typing import Any\n\n\ndef get_orders(\n    db_path: str, customer_name: str, status: str\n) -> list[dict[str, Any]]:\n    \"\"\"\n    Look up orders in a SQLite database by customer name and status.\n\n    Args:\n        db_path: Path to the SQLite database file.\n        customer_name: Name of the customer to filter by.\n        status: Order status to filter by (e.g., \"pending\", \"shipped\").\n\n    Returns:\n        A list of dictionaries, where each dictionary represents an order row.\n    \"\"\"\n    query = \"\"\"\n        SELECT *\n        FROM orders\n        WHERE customer_name = ? AND status = ?\n    \"\"\"\n\n    conn = sqlite3.connect(db_path)\n    try:\n        conn.row_factory = sqlite3.Row\n        cursor = conn.cursor()\n        cursor.execute(query, (customer_name, status))\n        return [dict(row) for row in cursor.fetchall()]\n    finally:\n        conn.close()\n```\n\n### Example Usage\n\n```python\norders = get_orders(\"store.db\", customer_name=\"Alice Smith\", status=\"shipped\")\nfor order in orders:\n    print(order)\n```\n\n### Notes\n* **Schema assumption:** This assumes a table named `orders` with columns named `customer_name` and `status`. Adjust the table/column names in the SQL query if your schema differs (for example, if you join a `customers` table).\n* **Case sensitivity:** SQLite `=` comparisons are case-sensitive by default. If you want case-insensitive matching on `customer_name`, you can use `WHERE LOWER(customer_name) = LOWER(?) AND status = ?` (or `COLLATE NOCASE`).\n* **Connection handling:** If your application already manages a shared database connection, you can modify the function to accept a `sqlite3.Connection` object instead of `db_path` and omit opening/closing it inside the function.",
+            "thoughtSignature": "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"
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 53,
+    "candidatesTokenCount": 489,
+    "totalTokenCount": 1371,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 53
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 489
+      }
+    ],
+    "thoughtsTokenCount": 829,
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-4-hydrogen",
+  "responseId": "FUova9q5N_y_4t4PgMPGwAE"
+}

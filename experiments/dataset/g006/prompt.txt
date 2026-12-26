@@ -1,0 +1,1 @@
+Write a Python function that reads a CSV of student marks and returns each student's average and rank.

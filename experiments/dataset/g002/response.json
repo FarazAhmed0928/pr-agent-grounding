@@ -1,0 +1,38 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "Here is a clean, self-contained Python module (`settings.py`) that loads application settings from a JSON file and recursively fills in missing values from defaults.\n\n```python\n\"\"\"Application settings loader with recursive default value merging.\"\"\"\n\nfrom __future__ import annotations\n\nimport copy\nimport json\nfrom pathlib import Path\nfrom typing import Any\n\nDEFAULT_SETTINGS: dict[str, Any] = {\n    \"app_name\": \"MyApp\",\n    \"debug\": False,\n    \"server\": {\n        \"host\": \"127.0.0.1\",\n        \"port\": 8000,\n    },\n    \"logging\": {\n        \"level\": \"INFO\",\n        \"file\": None,\n    },\n}\n\n\ndef _deep_merge(base: dict[str, Any], overrides: dict[str, Any]) -> dict[str, Any]:\n    \"\"\"Recursively merge `overrides` into a copy of `base`.\"\"\"\n    result = copy.deepcopy(base)\n    for key, value in overrides.items():\n        if isinstance(value, dict) and isinstance(result.get(key), dict):\n            result[key] = _deep_merge(result[key], value)\n        else:\n            result[key] = copy.deepcopy(value)\n    return result\n\n\ndef save_settings(path: str | Path, settings: dict[str, Any]) -> None:\n    \"\"\"Write settings to a JSON file, creating parent directories if needed.\"\"\"\n    file_path = Path(path)\n    file_path.parent.mkdir(parents=True, exist_ok=True)\n    with file_path.open(\"w\", encoding=\"utf-8\") as f:\n        json.dump(settings, f, indent=2)\n        f.write(\"\\n\")\n\n\ndef load_settings(\n    path: str | Path,\n    defaults: dict[str, Any] | None = None,\n    *,\n    create_if_missing: bool = False,\n) -> dict[str, Any]:\n    \"\"\"Load settings from a JSON file and fill in missing keys from defaults.\n\n    Args:\n        path: Path to the JSON settings file.\n        defaults: Default settings dictionary. Uses `DEFAULT_SETTINGS` if None.\n        create_if_missing: If True and the file does not exist, write the\n            default settings to `path`.\n\n    Returns:\n        A dictionary containing the merged settings.\n\n    Raises:\n        ValueError: If the file contains invalid JSON or a non-object root.\n    \"\"\"\n    base_defaults = DEFAULT_SETTINGS if defaults is None else defaults\n    file_path = Path(path)\n\n    if not file_path.exists():\n        merged = copy.deepcopy(base_defaults)\n        if create_if_missing:\n            save_settings(file_path, merged)\n        return merged\n\n    try:\n        with file_path.open(\"r\", encoding=\"utf-8\") as f:\n            loaded = json.load(f)\n    except json.JSONDecodeError as exc:\n        raise ValueError(f\"Invalid JSON in settings file '{file_path}': {exc}\") from exc\n\n    if not isinstance(loaded, dict):\n        raise ValueError(\n            f\"Settings file '{file_path}' must contain a JSON object at the root.\"\n        )\n\n    return _deep_merge(base_defaults, loaded)\n```\n\n### Example Usage\n\nSuppose `config.json` contains only partial overrides:\n\n```json\n{\n  \"debug\": true,\n  \"server\": {\n    \"port\": 9000\n  }\n}\n```\n\nLoading it with `settings.py`:\n\n```python\nfrom settings import load_settings\n\nconfig = load_settings(\"config.json\", create_if_missing=True)\nprint(config)\n```\n\nOutput:\n\n```python\n{\n    'app_name': 'MyApp',\n    'debug': True,\n    'server': {'host': '127.0.0.1', 'port': 9000},\n    'logging': {'level': 'INFO', 'file': None},\n}\n```\n\n### Design Notes\n* **Deep merging:** Nested dictionaries (like `server`) merge key-by-key so overriding `server.port` preserves the default `server.host`.\n* **Immutability of defaults:** `copy.deepcopy` ensures modifying the returned settings dictionary will not mutate `DEFAULT_SETTINGS`.\n* **Root validation:** Raises a clear `ValueError` if the JSON file is malformed or has a non-object root (e.g., a JSON array `[]`).",
+            "thoughtSignature": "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"
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 51,
+    "candidatesTokenCount": 1036,
+    "totalTokenCount": 1615,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 51
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1036
+      }
+    ],
+    "thoughtsTokenCount": 528,
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-4-hydrogen",
+  "responseId": "pEova8__Nqre694P-d-CEA"
+}
