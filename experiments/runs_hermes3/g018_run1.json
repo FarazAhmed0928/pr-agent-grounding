@@ -1,0 +1,28 @@
+{
+  "review": {
+    "estimated_effort_to_review_[1-5]": 3,
+    "relevant_tests": true,
+    "key_issues_to_review": [
+      {
+        "relevant_file": "code.py",
+        "issue_header": "Potential Improvements",
+        "issue_content": "The PR introduces a useful feature to delete duplicate files in a directory. However, there are some potential improvements that could be made.",
+        "start_line": 1,
+        "end_line": 61,
+        "existing_code": "import hashlib\nfrom collections import defaultdict\nfrom pathlib import Path\n",
+        "improved_code": "import hashlib\nfrom collections import defaultdict\nfrom pathlib import Path\n\ndef hash_file(filepath: Path, chunk_size: int = 65536) -> str:\n    \"\"\"Compute the SHA-256 hash of a file in chunks.\"\"\"\n    hasher = hashlib.sha256()\n    with filepath.open(\"rb\") as f:\n        while chunk := f.read(chunk_size):\n            hasher.update(chunk)\n    return hasher.hexdigest()\n\ndef delete_duplicate_files(\n    folder_path: str | Path,\n    recursive: bool = True,\n    dry_run: bool = False,\n) -> list[Path]:\n    \"\"\"\n    Find and delete duplicate files in a folder.\n    \n    Args:\n        folder_path: Path to the target directory.\n        recursive: If True, also checks subdirectories.\n        dry_run: If True, returns duplicates without deleting them.\n\n    Returns:\n        A list of Path objects for the files that were deleted (or would be deleted).\n    \"\"\"\nsecurity_concerns: No\n"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 2288,
+    "completion_tokens": 320,
+    "total_tokens": 2608
+  },
+  "coverage": {
+    "total_chunks": 1,
+    "failed_chunks": 0,
+    "files_not_reviewed": [],
+    "files_partially_reviewed": []
+  }
+}

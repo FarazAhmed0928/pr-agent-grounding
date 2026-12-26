@@ -1,0 +1,13 @@
+{
+  "id": "g015",
+  "is_clean": false,
+  "bugs": [
+    {
+      "id": "b1",
+      "category": "logic",
+      "start_line": 46,
+      "end_line": 52,
+      "description": "Printed row count includes skipped non-dict items"
+    }
+  ]
+}

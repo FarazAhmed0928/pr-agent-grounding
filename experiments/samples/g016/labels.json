@@ -1,0 +1,13 @@
+{
+  "id": "g016",
+  "is_clean": false,
+  "bugs": [
+    {
+      "id": "b1",
+      "category": "logic",
+      "start_line": 19,
+      "end_line": 19,
+      "description": "Word pattern splits some words and miscounts them"
+    }
+  ]
+}

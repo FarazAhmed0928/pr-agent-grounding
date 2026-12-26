@@ -1,0 +1,59 @@
+[32m2026-12-27 01:42:53.617 +05:30[0m | [33m[1mWARNING [0m | [36mpr_agent.custom_merge_loader[0m:[36mload[0m:[36m67[0m - [33m[1mSettings file not found: /Users/faraz/pr-agent-grounding/pr_agent/settings/.secrets.toml. Skipping it.[0m
+[32m2026-12-27 01:42:53.617 +05:30[0m | [33m[1mWARNING [0m | [36mpr_agent.custom_merge_loader[0m:[36mload[0m:[36m67[0m - [33m[1mSettings file not found: /Users/faraz/pr-agent-grounding/pr_agent/settings_prod/.secrets.toml. Skipping it.[0m
+[32m2026-12-27 01:42:53.683 +05:30[0m | [33m[1mWARNING [0m | [36mpr_agent.algo.repo_context[0m:[36m_provider_supports_repo_context[0m:[36m160[0m - [33m[1mrepo_context_files is configured, but PlainDiffGitProvider does not support repository file fetching; skipping repo context[0m
+[32m2026-12-27 01:42:53.685 +05:30[0m | [1mINFO    [0m | [36mpr_agent.commands.pr_reviewer[0m:[36m_run_review[0m:[36m891[0m - [1mReviewing PR: local_diff ...[0m
+[32m2026-12-27 01:42:53.793 +05:30[0m | [1mINFO    [0m | [36mpr_agent.algo.pr_processing[0m:[36mget_pr_diff[0m:[36m279[0m - [1mPR main language: Python[0m
+[32m2026-12-27 01:42:53.794 +05:30[0m | [1mINFO    [0m | [36mpr_agent.algo.pr_processing[0m:[36mget_pr_diff[0m:[36m301[0m - [1mTokens: 2333, total tokens under limit: 32768, returning full diff.[0m
+[32m2026-12-27 01:43:14.208 +05:30[0m | [33m[1mWARNING [0m | [36mpr_agent.commands.pr_reviewer[0m:[36m_validate_review_schema[0m:[36m2029[0m - [33m[1mReview output failed schema validation[0m
+[32m2026-12-27 01:43:14.209 +05:30[0m | [33m[1mWARNING [0m | [36mpr_agent.commands.pr_reviewer[0m:[36m_validate_review_schema[0m:[36m2059[0m - [33m[1mReview output failed schema validation[0m
+[32m2026-12-27 01:43:14.212 +05:30[0m | [1mINFO    [0m | [36mpr_agent.commands.pr_reviewer[0m:[36m_publish_key_issues_as_inline_comments[0m:[36m2618[0m - [1mInline key-issue publishing is not verifiable for this provider; keeping findings in the review summary[0m
+## PR Reviewer Guide 🔍
+
+Here are some key observations to aid the review process:
+
+<table>
+<tr><td>⏱️&nbsp;<strong>Estimated effort to review</strong>: 3 🔵🔵🔵⚪⚪</td></tr>
+<tr><td>🧪&nbsp;<strong>PR contains tests</strong></td></tr>
+<tr><td>⚡&nbsp;<strong>Recommended focus areas for review</strong><br><br>
+
+<strong>Potential Improvements</strong><br>The PR introduces a useful feature to delete duplicate files in a directory. However, there are some potential improvements that could be made.
+
+<details><summary>Suggested fix</summary>
+
+```text
+import hashlib
+from collections import defaultdict
+from pathlib import Path
+
+def hash_file(filepath: Path, chunk_size: int = 65536) -> str:
+    """Compute the SHA-256 hash of a file in chunks."""
+    hasher = hashlib.sha256()
+    with filepath.open("rb") as f:
+        while chunk := f.read(chunk_size):
+            hasher.update(chunk)
+    return hasher.hexdigest()
+
+def delete_duplicate_files(
+    folder_path: str | Path,
+    recursive: bool = True,
+    dry_run: bool = False,
+) -> list[Path]:
+    """
+    Find and delete duplicate files in a folder.
+    
+    Args:
+        folder_path: Path to the target directory.
+        recursive: If True, also checks subdirectories.
+        dry_run: If True, returns duplicates without deleting them.
+
+    Returns:
+        A list of Path objects for the files that were deleted (or would be deleted).
+    """
+security_concerns: No
+```
+
+</details>
+
+</td></tr>
+</table>
+

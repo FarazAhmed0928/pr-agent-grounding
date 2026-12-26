@@ -1,0 +1,70 @@
+[32m2026-12-27 01:40:11.589 +05:30[0m | [33m[1mWARNING [0m | [36mpr_agent.custom_merge_loader[0m:[36mload[0m:[36m67[0m - [33m[1mSettings file not found: /Users/faraz/pr-agent-grounding/pr_agent/settings/.secrets.toml. Skipping it.[0m
+[32m2026-12-27 01:40:11.590 +05:30[0m | [33m[1mWARNING [0m | [36mpr_agent.custom_merge_loader[0m:[36mload[0m:[36m67[0m - [33m[1mSettings file not found: /Users/faraz/pr-agent-grounding/pr_agent/settings_prod/.secrets.toml. Skipping it.[0m
+[32m2026-12-27 01:40:11.653 +05:30[0m | [33m[1mWARNING [0m | [36mpr_agent.algo.repo_context[0m:[36m_provider_supports_repo_context[0m:[36m160[0m - [33m[1mrepo_context_files is configured, but PlainDiffGitProvider does not support repository file fetching; skipping repo context[0m
+[32m2026-12-27 01:40:11.654 +05:30[0m | [1mINFO    [0m | [36mpr_agent.commands.pr_reviewer[0m:[36m_run_review[0m:[36m891[0m - [1mReviewing PR: local_diff ...[0m
+[32m2026-12-27 01:40:11.757 +05:30[0m | [1mINFO    [0m | [36mpr_agent.algo.pr_processing[0m:[36mget_pr_diff[0m:[36m279[0m - [1mPR main language: Python[0m
+[32m2026-12-27 01:40:11.757 +05:30[0m | [1mINFO    [0m | [36mpr_agent.algo.pr_processing[0m:[36mget_pr_diff[0m:[36m301[0m - [1mTokens: 2082, total tokens under limit: 32768, returning full diff.[0m
+[32m2026-12-27 01:40:46.441 +05:30[0m | [33m[1mWARNING [0m | [36mpr_agent.commands.pr_reviewer[0m:[36m_validate_review_schema[0m:[36m2029[0m - [33m[1mReview output failed schema validation[0m
+[32m2026-12-27 01:40:46.442 +05:30[0m | [33m[1mWARNING [0m | [36mpr_agent.commands.pr_reviewer[0m:[36m_validate_review_schema[0m:[36m2029[0m - [33m[1mReview output failed schema validation[0m
+[32m2026-12-27 01:40:46.446 +05:30[0m | [1mINFO    [0m | [36mpr_agent.commands.pr_reviewer[0m:[36m_publish_key_issues_as_inline_comments[0m:[36m2618[0m - [1mInline key-issue publishing is not verifiable for this provider; keeping findings in the review summary[0m
+## PR Reviewer Guide 🔍
+
+Here are some key observations to aid the review process:
+
+<table>
+<tr><td>⏱️&nbsp;<strong>Estimated effort to review</strong>: 3 🔵🔵🔵⚪⚪</td></tr>
+<tr><td>🧪&nbsp;<strong>PR contains tests</strong></td></tr>
+<tr><td>🔒&nbsp;<strong>No security concerns identified</strong></td></tr>
+<tr><td>⚡&nbsp;<strong>Recommended focus areas for review</strong><br><br>
+
+<strong>Potential Improvements</strong><br>The PR adds a useful function to count the most frequent words in a text file. However, there are a few potential improvements that could be made.
+
+<details><summary>Suggested fix</summary>
+
+```text
+def most_frequent_words(file_path: str, top_n: int = 10) -> List[Tuple[str, int]]:
+    """
+    Counts the most frequent words in a text file.
+    
+    Args:
+        file_path: Path to the text file.
+        top_n: Number of most frequent words to return.
+    
+    Returns:
+        A list of (word, count) tuples sorted by frequency in descending order.
+    """
+    word_counts = Counter()
+    # Matches words (including Unicode characters and internal apostrophes like "don't")
+    word_pattern = re.compile(r"\b\w+(?:'\w+)?\b")
+    
+    with open(file_path, "r", encoding="utf-8") as file:
+        for line in file:
+            words = word_pattern.findall(line.lower())
+            word_counts.update(words)
+            
+return word_counts.most_common(top_n)
+```
+
+</details>
+
+<strong>Potential Bug</strong><br>The function most_frequent_words() assumes that the provided file_path is a valid path to an existing text file. It does not handle cases where the specified file does not exist or is not accessible.
+
+<details><summary>Suggested fix</summary>
+
+```text
+try:
+    with open(file_path, "r", encoding="utf-8") as file:
+        for line in file:
+            words = word_pattern.findall(line.lower())
+            word_counts.update(words)
+except FileNotFoundError:
+    print(f"File not found: {file_path}")
+except PermissionError:
+    print(f"Permission denied: {file_path}")
+```
+
+</details>
+
+</td></tr>
+</table>
+

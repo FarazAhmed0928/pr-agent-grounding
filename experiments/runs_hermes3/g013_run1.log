@@ -1,0 +1,43 @@
+[32m2026-12-27 01:36:33.738 +05:30[0m | [33m[1mWARNING [0m | [36mpr_agent.custom_merge_loader[0m:[36mload[0m:[36m67[0m - [33m[1mSettings file not found: /Users/faraz/pr-agent-grounding/pr_agent/settings/.secrets.toml. Skipping it.[0m
+[32m2026-12-27 01:36:33.738 +05:30[0m | [33m[1mWARNING [0m | [36mpr_agent.custom_merge_loader[0m:[36mload[0m:[36m67[0m - [33m[1mSettings file not found: /Users/faraz/pr-agent-grounding/pr_agent/settings_prod/.secrets.toml. Skipping it.[0m
+[32m2026-12-27 01:36:33.809 +05:30[0m | [33m[1mWARNING [0m | [36mpr_agent.algo.repo_context[0m:[36m_provider_supports_repo_context[0m:[36m160[0m - [33m[1mrepo_context_files is configured, but PlainDiffGitProvider does not support repository file fetching; skipping repo context[0m
+[32m2026-12-27 01:36:33.810 +05:30[0m | [1mINFO    [0m | [36mpr_agent.commands.pr_reviewer[0m:[36m_run_review[0m:[36m891[0m - [1mReviewing PR: local_diff ...[0m
+[32m2026-12-27 01:36:33.918 +05:30[0m | [1mINFO    [0m | [36mpr_agent.algo.pr_processing[0m:[36mget_pr_diff[0m:[36m279[0m - [1mPR main language: Python[0m
+[32m2026-12-27 01:36:33.918 +05:30[0m | [1mINFO    [0m | [36mpr_agent.algo.pr_processing[0m:[36mget_pr_diff[0m:[36m301[0m - [1mTokens: 2257, total tokens under limit: 32768, returning full diff.[0m
+[32m2026-12-27 01:37:04.212 +05:30[0m | [33m[1mWARNING [0m | [36mpr_agent.commands.pr_reviewer[0m:[36m_validate_review_schema[0m:[36m2029[0m - [33m[1mReview output failed schema validation[0m
+[32m2026-12-27 01:37:04.216 +05:30[0m | [1mINFO    [0m | [36mpr_agent.commands.pr_reviewer[0m:[36m_publish_key_issues_as_inline_comments[0m:[36m2618[0m - [1mInline key-issue publishing is not verifiable for this provider; keeping findings in the review summary[0m
+## PR Reviewer Guide 🔍
+
+Here are some key observations to aid the review process:
+
+<table>
+<tr><td>⏱️&nbsp;<strong>Estimated effort to review</strong>: 3 🔵🔵🔵⚪⚪</td></tr>
+<tr><td>🧪&nbsp;<strong>PR contains tests</strong></td></tr>
+<tr><td>🔒&nbsp;<strong>Security concerns</strong><br><br>
+
+Possible Path Traversal Vulnerability in save_user_upload() function due to improper validation of base_upload_dir parameter.</td></tr>
+<tr><td>⚡&nbsp;<strong>Recommended focus areas for review</strong><br><br>
+
+<strong>Potential Path Traversal Vulnerability</strong><br>The function save_user_upload() does not properly validate the base_upload_dir parameter. An attacker could potentially manipulate this value to escape the intended upload directory and write files in unintended locations on the server.
+
+<details><summary>Suggested fix</summary>
+
+```text
+base_upload_dir = Path("uploads").resolve()
+```
+
+</details>
+
+<strong>Possible Improper Error Handling</strong><br>The sanitize_filename() function raises a generic ValueError when given an empty or invalid filename. This could potentially leak information about the structure of the file system to an attacker. Consider raising a more specific error message or handling this case gracefully.
+
+<details><summary>Suggested fix</summary>
+
+```text
+None
+```
+
+</details>
+
+</td></tr>
+</table>
+

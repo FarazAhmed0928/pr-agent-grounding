@@ -1,0 +1,1 @@
+model=ollama/hermes3:8b context=32768 date=Sun Dec 27 01:38:18 IST 2026 repo_commit=934a78d62481aebaab6bd2fb30291a05e09cad0c
