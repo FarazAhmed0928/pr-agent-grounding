@@ -40,3 +40,13 @@ Then resolve disagreements and record the final decision.
 - Precision, recall and F1 use the main judgment.
 - Report unused-code findings separately from other style findings.
 - Rule chosen after the hand-written pilot, before labeling the benchmark.
+
+## 7. Borderline cases (added after calibration round 1)
+- Bad input: counts if a realistic user could enter it and the result
+  is a crash or a silently wrong answer.
+- Race conditions: count only if the task asks for threads or
+  concurrent users.
+- Security: counts if an untrusted user could exploit it in this task.
+- Does not count: hardening advice (e.g. higher iteration counts),
+  or demo values used only under __main__.
+- Judge by the task prompt; do not invent new requirements.
