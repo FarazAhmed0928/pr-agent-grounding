@@ -8,6 +8,14 @@
       "start_line": 14,
       "end_line": 14,
       "description": "Non-ASCII filenames are destroyed, losing the name and extension"
+    },
+    {
+      "id": "b2",
+      "category": "logic",
+      "start_line": 14,
+      "end_line": 14,
+      "description": "Reserved Windows device names such as CON and PRN are accepted",
+      "source": "found during judging"
     }
   ]
 }
