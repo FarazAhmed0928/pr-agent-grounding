@@ -1,0 +1,15 @@
+[
+  {
+    "relevant_file": "code.py\n",
+    "issue_header": "Unhandled Exception\n",
+    "issue_content": "If `path.unlink()` raises an exception (e.g., due to insufficient permissions or the file being in use), the function will abort and skip processing the remaining duplicate files, leaving the operation incomplete.\n",
+    "start_line": 55,
+    "end_line": 57,
+    "existing_code": "if not dry_run:\n    path.unlink()\ndeleted_files.append(path)\n",
+    "improved_code": "if not dry_run:\n    try:\n        path.unlink()\n    except Exception:\n        # Continue processing other files even if deletion fails\n        pass\ndeleted_files.append(path)\n",
+    "location_only": "unconfirmed",
+    "location_keyword": "unconfirmed",
+    "three_way": "unverifiable",
+    "evidence": []
+  }
+]

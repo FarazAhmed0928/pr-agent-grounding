@@ -1,0 +1,9 @@
+[
+  {
+    "tool": "mypy",
+    "line": 56,
+    "rule": "arg-type",
+    "category": "type_api",
+    "message": "Argument 1 to \"calculate_cart_total\" has incompatible type \"list[dict[str, object]]\"; expected \"Iterable[Mapping[str, float | int]]\""
+  }
+]

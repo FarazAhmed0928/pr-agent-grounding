@@ -1,0 +1,15 @@
+[
+  {
+    "relevant_file": "code.py\n",
+    "issue_header": "Possible Bug\n",
+    "issue_content": "The function opens the file directly without handling I/O errors. If `file_path` does not exist, is unreadable, or has an unexpected encoding, an exception (e.g., `FileNotFoundError` or `UnicodeDecodeError`) will propagate and potentially crash the program.\n",
+    "start_line": 21,
+    "end_line": 26,
+    "existing_code": "with open(file_path, \"r\", encoding=\"utf-8\") as file:\n    for line in file:\n        words = word_pattern.findall(line.lower())\n        word_counts.update(words)\n\nreturn word_counts.most_common(top_n)\n",
+    "improved_code": "try:\n    with open(file_path, \"r\", encoding=\"utf-8\") as file:\n        for line in file:\n            words = word_pattern.findall(line.lower())\n            word_counts.update(words)\nexcept OSError as e:\n    raise FileNotFoundError(f\"Unable to read file '{file_path}'\") from e\n\nreturn word_counts.most_common(top_n)\n",
+    "location_only": "unconfirmed",
+    "location_keyword": "unconfirmed",
+    "three_way": "unverifiable",
+    "evidence": []
+  }
+]

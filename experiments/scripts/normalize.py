@@ -6,8 +6,8 @@ PYLINT = {'no-member':'type_api', 'no-value-for-parameter':'type_api',
 MYPY = {c:'type_api' for c in ['attr-defined','arg-type','operator','call-arg',
   'name-defined','return-value','assignment','index']}
 
-for n in range(1, 7):
-    s = f's00{n}'; p = f'experiments/static/{s}'; out = {}
+for s in sorted(x.name for x in __import__('pathlib').Path('experiments/samples').iterdir() if x.is_dir()):
+    p = f'experiments/static/{s}'; out = {}
     def add(tool, line, rule, cat, msg):
         if cat is None:
             print(s, 'dropped', tool, line, rule); return

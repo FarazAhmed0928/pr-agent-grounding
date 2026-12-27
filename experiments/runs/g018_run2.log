@@ -1,0 +1,44 @@
+[32m2026-12-27 01:55:53.767 +05:30[0m | [33m[1mWARNING [0m | [36mpr_agent.custom_merge_loader[0m:[36mload[0m:[36m67[0m - [33m[1mSettings file not found: /Users/faraz/pr-agent-grounding/pr_agent/settings/.secrets.toml. Skipping it.[0m
+[32m2026-12-27 01:55:53.767 +05:30[0m | [33m[1mWARNING [0m | [36mpr_agent.custom_merge_loader[0m:[36mload[0m:[36m67[0m - [33m[1mSettings file not found: /Users/faraz/pr-agent-grounding/pr_agent/settings_prod/.secrets.toml. Skipping it.[0m
+[32m2026-12-27 01:55:53.820 +05:30[0m | [33m[1mWARNING [0m | [36mpr_agent.algo.repo_context[0m:[36m_provider_supports_repo_context[0m:[36m160[0m - [33m[1mrepo_context_files is configured, but PlainDiffGitProvider does not support repository file fetching; skipping repo context[0m
+[32m2026-12-27 01:55:53.822 +05:30[0m | [1mINFO    [0m | [36mpr_agent.commands.pr_reviewer[0m:[36m_run_review[0m:[36m891[0m - [1mReviewing PR: local_diff ...[0m
+[32m2026-12-27 01:55:53.919 +05:30[0m | [1mINFO    [0m | [36mpr_agent.algo.pr_processing[0m:[36mget_pr_diff[0m:[36m279[0m - [1mPR main language: Python[0m
+[32m2026-12-27 01:55:53.919 +05:30[0m | [1mINFO    [0m | [36mpr_agent.algo.pr_processing[0m:[36mget_pr_diff[0m:[36m301[0m - [1mTokens: 2333, total tokens under limit: 32768, returning full diff.[0m
+[32m2026-12-27 01:55:53.930 +05:30[0m | [1mINFO    [0m | [36mpr_agent.algo.ai_handlers.litellm_ai_handler[0m:[36m_chat_completion_with_retry[0m:[36m3571[0m - [1mAdding reasoning_effort with value medium to model groq/openai/gpt-oss-120b.[0m
+[32m2026-12-27 01:55:54.172 +05:30[0m | [31m[1mERROR   [0m | [36mpr_agent.algo.ai_handlers.litellm_ai_handler[0m:[36m_chat_completion_with_retry[0m:[36m3759[0m - [31m[1mRate limit error during LLM inference: litellm.RateLimitError: RateLimitError: GroqException - {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kpfa68tzf3mr5ytny60262rf` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5572, Requested 3848. Please try again in 10.649999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}}
+[0m
+[32m2026-12-27 01:56:05.176 +05:30[0m | [1mINFO    [0m | [36mpr_agent.algo.ai_handlers.litellm_ai_handler[0m:[36m_chat_completion_with_retry[0m:[36m3571[0m - [1mAdding reasoning_effort with value medium to model groq/openai/gpt-oss-120b.[0m
+[32m2026-12-27 01:56:07.360 +05:30[0m | [1mINFO    [0m | [36mpr_agent.commands.pr_reviewer[0m:[36m_publish_key_issues_as_inline_comments[0m:[36m2618[0m - [1mInline key-issue publishing is not verifiable for this provider; keeping findings in the review summary[0m
+## PR Reviewer Guide 🔍
+
+Here are some key observations to aid the review process:
+
+<table>
+<tr><td>⏱️&nbsp;<strong>Estimated effort to review</strong>: 2 🔵🔵⚪⚪⚪</td></tr>
+<tr><td>🧪&nbsp;<strong>No relevant tests</strong></td></tr>
+<tr><td>🔒&nbsp;<strong>No security concerns identified</strong></td></tr>
+<tr><td>⚡&nbsp;<strong>Recommended focus areas for review</strong><br><br>
+
+<strong>Unhandled IOError</strong><br>If a file cannot be opened (e.g., due to permission errors or it being removed during processing), `_hash_file` will raise an exception and abort the whole duplicate‑deletion run. This makes the utility fragile on directories containing unreadable files.
+
+<details><summary>Suggested fix</summary>
+
+```text
+try:
+    file_hash = _hash_file(path)
+except OSError:
+    # Skip files that cannot be read
+    continue
+if file_hash in seen_hashes:
+    if not dry_run:
+        path.unlink()
+    deleted_files.append(path)
+else:
+    seen_hashes.add(file_hash)
+```
+
+</details>
+
+</td></tr>
+</table>
+

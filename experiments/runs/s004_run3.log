@@ -1,0 +1,59 @@
+[32m2026-12-27 01:51:50.703 +05:30[0m | [33m[1mWARNING [0m | [36mpr_agent.custom_merge_loader[0m:[36mload[0m:[36m67[0m - [33m[1mSettings file not found: /Users/faraz/pr-agent-grounding/pr_agent/settings/.secrets.toml. Skipping it.[0m
+[32m2026-12-27 01:51:50.704 +05:30[0m | [33m[1mWARNING [0m | [36mpr_agent.custom_merge_loader[0m:[36mload[0m:[36m67[0m - [33m[1mSettings file not found: /Users/faraz/pr-agent-grounding/pr_agent/settings_prod/.secrets.toml. Skipping it.[0m
+[32m2026-12-27 01:51:50.757 +05:30[0m | [33m[1mWARNING [0m | [36mpr_agent.algo.repo_context[0m:[36m_provider_supports_repo_context[0m:[36m160[0m - [33m[1mrepo_context_files is configured, but PlainDiffGitProvider does not support repository file fetching; skipping repo context[0m
+[32m2026-12-27 01:51:50.758 +05:30[0m | [1mINFO    [0m | [36mpr_agent.commands.pr_reviewer[0m:[36m_run_review[0m:[36m891[0m - [1mReviewing PR: local_diff ...[0m
+[32m2026-12-27 01:51:50.856 +05:30[0m | [1mINFO    [0m | [36mpr_agent.algo.pr_processing[0m:[36mget_pr_diff[0m:[36m279[0m - [1mPR main language: Python[0m
+[32m2026-12-27 01:51:50.856 +05:30[0m | [1mINFO    [0m | [36mpr_agent.algo.pr_processing[0m:[36mget_pr_diff[0m:[36m301[0m - [1mTokens: 1853, total tokens under limit: 32768, returning full diff.[0m
+[32m2026-12-27 01:51:50.867 +05:30[0m | [1mINFO    [0m | [36mpr_agent.algo.ai_handlers.litellm_ai_handler[0m:[36m_chat_completion_with_retry[0m:[36m3571[0m - [1mAdding reasoning_effort with value medium to model groq/openai/gpt-oss-120b.[0m
+[32m2026-12-27 01:51:51.252 +05:30[0m | [31m[1mERROR   [0m | [36mpr_agent.algo.ai_handlers.litellm_ai_handler[0m:[36m_chat_completion_with_retry[0m:[36m3759[0m - [31m[1mRate limit error during LLM inference: litellm.RateLimitError: RateLimitError: GroqException - {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kpfa68tzf3mr5ytny60262rf` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6481, Requested 3121. Please try again in 12.015s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}}
+[0m
+[32m2026-12-27 01:52:04.254 +05:30[0m | [1mINFO    [0m | [36mpr_agent.algo.ai_handlers.litellm_ai_handler[0m:[36m_chat_completion_with_retry[0m:[36m3571[0m - [1mAdding reasoning_effort with value medium to model groq/openai/gpt-oss-120b.[0m
+[32m2026-12-27 01:52:04.334 +05:30[0m | [31m[1mERROR   [0m | [36mpr_agent.algo.ai_handlers.litellm_ai_handler[0m:[36m_chat_completion_with_retry[0m:[36m3759[0m - [31m[1mRate limit error during LLM inference: litellm.RateLimitError: RateLimitError: GroqException - {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kpfa68tzf3mr5ytny60262rf` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4729, Requested 3367. Please try again in 720ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}}
+[0m
+[32m2026-12-27 01:52:05.337 +05:30[0m | [1mINFO    [0m | [36mpr_agent.algo.ai_handlers.litellm_ai_handler[0m:[36m_chat_completion_with_retry[0m:[36m3571[0m - [1mAdding reasoning_effort with value medium to model groq/openai/gpt-oss-120b.[0m
+[32m2026-12-27 01:52:07.258 +05:30[0m | [1mINFO    [0m | [36mpr_agent.commands.pr_reviewer[0m:[36m_publish_key_issues_as_inline_comments[0m:[36m2618[0m - [1mInline key-issue publishing is not verifiable for this provider; keeping findings in the review summary[0m
+## PR Reviewer Guide 🔍
+
+Here are some key observations to aid the review process:
+
+<table>
+<tr><td>⏱️&nbsp;<strong>Estimated effort to review</strong>: 2 🔵🔵⚪⚪⚪</td></tr>
+<tr><td>🧪&nbsp;<strong>No relevant tests</strong></td></tr>
+<tr><td>🔒&nbsp;<strong>Security concerns</strong><br><br>
+
+<strong>File path handling:</strong><br> `load_config` builds an absolute path from the current working directory and a caller‑supplied `path` without any validation. If `path` originates from user input, this could be exploited for directory traversal to read arbitrary files on the system.</td></tr>
+<tr><td>⚡&nbsp;<strong>Recommended focus areas for review</strong><br><br>
+
+<strong>Possible Issue</strong><br>The function uses `os.path.joinn`, which does not exist in the `os.path` module. This typo raises an `AttributeError` at runtime, preventing the configuration file from being located.
+
+<details><summary>Suggested fix</summary>
+
+```text
+full_path = os.path.join(os.getcwd(), path)
+```
+
+</details>
+
+<strong>Possible Issue</strong><br>`json.loads` expects a string containing JSON data, but a file handle is passed. This raises a `TypeError`. Use `json.load` to read directly from the file object.
+
+<details><summary>Suggested fix</summary>
+
+```text
+return json.load(handle)
+```
+
+</details>
+
+<strong>Possible Issue</strong><br>`count_items` returns `len(items) + "0"`, mixing an integer with a string, which triggers a `TypeError`. The intended behavior is likely to return the count as an integer.
+
+<details><summary>Suggested fix</summary>
+
+```text
+return len(items)
+```
+
+</details>
+
+</td></tr>
+</table>
+

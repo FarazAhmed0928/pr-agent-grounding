@@ -1,0 +1,60 @@
+{
+  "review": {
+    "risk_checks": {
+      "has_findings": true,
+      "sensitive_paths": [],
+      "risky_shapes": [
+        {
+          "category": "auth_and_secrets",
+          "description": "Credential or secret key",
+          "file": "code.py",
+          "line": "API_KEY = \"sk-live-12345\""
+        }
+      ],
+      "deleted_files": []
+    },
+    "estimated_effort_to_review_[1-5]": 2,
+    "relevant_tests": "No\n",
+    "key_issues_to_review": [
+      {
+        "relevant_file": "code.py\n",
+        "issue_header": "Sensitive Information Exposure\n",
+        "issue_content": "A hard\u2011coded production API key is committed in the source (`API_KEY = \"sk-live-12345\"`). If the repository is shared, the secret can be leaked and abused.\n",
+        "start_line": 3,
+        "end_line": 3,
+        "existing_code": "API_KEY = \"sk-live-12345\"\n",
+        "improved_code": "import os\nAPI_KEY = os.getenv(\"API_KEY\")\n"
+      },
+      {
+        "relevant_file": "code.py\n",
+        "issue_header": "SQL Injection Risk\n",
+        "issue_content": "The `get_user` function builds an SQL statement by interpolating the `name` argument directly into the query string, allowing an attacker to inject malicious SQL (e.g., providing a name like `\"' OR '1'='1\"`).\n",
+        "start_line": 5,
+        "end_line": 7,
+        "existing_code": "def get_user(conn, name):\n    query = f\"SELECT * FROM users WHERE name = '{name}'\"\n    return conn.execute(query).fetchall()\n",
+        "improved_code": "def get_user(conn, name):\n    query = \"SELECT * FROM users WHERE name = ?\"\n    return conn.execute(query, (name,)).fetchall()\n"
+      },
+      {
+        "relevant_file": "code.py\n",
+        "issue_header": "Possible ZeroDivisionError\n",
+        "issue_content": "`average` divides by `len(nums)` without checking for an empty list, which raises `ZeroDivisionError` when called with `[]`.\n",
+        "start_line": 9,
+        "end_line": 10,
+        "existing_code": "def average(nums):\n    return sum(nums) / len(nums)\n",
+        "improved_code": "def average(nums):\n    if not nums:\n        return 0  # or raise ValueError(\"Empty sequence\")\n    return sum(nums) / len(nums)\n"
+      }
+    ],
+    "security_concerns": "Sensitive information exposure: The file `code.py` contains a hard\u2011coded live API key (`API_KEY = \"sk-live-12345\"`). Committing secrets can lead to credential leakage if the repository is public or accessed by unauthorized parties. The key should be loaded from environment variables or a secure vault.\nSQL injection: The `get_user` function builds an SQL query using an f\u2011string with the `name` parameter directly interpolated (`f\"SELECT * FROM users WHERE name = '{name}'\"`). An attacker could supply a crafted name like `\"' OR '1'='1\"` to retrieve all users. Use parameterised queries instead.\n"
+  },
+  "usage": {
+    "prompt_tokens": 1880,
+    "completion_tokens": 1489,
+    "total_tokens": 3369
+  },
+  "coverage": {
+    "total_chunks": 1,
+    "failed_chunks": 0,
+    "files_not_reviewed": [],
+    "files_partially_reviewed": []
+  }
+}

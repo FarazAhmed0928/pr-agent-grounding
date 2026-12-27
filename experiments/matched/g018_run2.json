@@ -1,0 +1,15 @@
+[
+  {
+    "relevant_file": "code.py\n",
+    "issue_header": "Unhandled IOError\n",
+    "issue_content": "If a file cannot be opened (e.g., due to permission errors or it being removed during processing), `_hash_file` will raise an exception and abort the whole duplicate\u2011deletion run. This makes the utility fragile on directories containing unreadable files.\n",
+    "start_line": 53,
+    "end_line": 55,
+    "existing_code": "file_hash = _hash_file(path)\nif file_hash in seen_hashes:\n    if not dry_run:\n",
+    "improved_code": "try:\n    file_hash = _hash_file(path)\nexcept OSError:\n    # Skip files that cannot be read\n    continue\nif file_hash in seen_hashes:\n    if not dry_run:\n        path.unlink()\n    deleted_files.append(path)\nelse:\n    seen_hashes.add(file_hash)\n",
+    "location_only": "unconfirmed",
+    "location_keyword": "unconfirmed",
+    "three_way": "unverifiable",
+    "evidence": []
+  }
+]

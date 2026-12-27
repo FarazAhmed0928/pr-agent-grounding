@@ -1,1 +1,36 @@
-[]
+[
+  {
+    "relevant_file": "code.py\n",
+    "issue_header": "Off-by-one Bug\n",
+    "issue_content": "The slice returns `end + 1`, which makes the function include one item beyond the requested page size because Python slicing is exclusive at the upper bound. This yields pages that are larger than `page_size` and can cause IndexError or unexpected data exposure.\n",
+    "start_line": 4,
+    "end_line": 4,
+    "existing_code": "return items[start:end + 1]\n",
+    "improved_code": "return items[start:end]\n",
+    "location_only": "unconfirmed",
+    "location_keyword": "unconfirmed",
+    "three_way": "unverifiable",
+    "evidence": []
+  },
+  {
+    "relevant_file": "code.py\n",
+    "issue_header": "Mutable Default Argument\n",
+    "issue_content": "Using a mutable default (`tags=[]`) causes the same list to be shared across all calls, so tags accumulate unintentionally between invocations.\n",
+    "start_line": 7,
+    "end_line": 8,
+    "existing_code": "def add_tag(tag, tags=[]):\n    tags.append(tag)\n",
+    "improved_code": "def add_tag(tag, tags=None):\n    if tags is None:\n        tags = []\n    tags.append(tag)\n",
+    "location_only": "confirmed",
+    "location_keyword": "confirmed",
+    "three_way": "confirmed",
+    "evidence": [
+      {
+        "tool": "pylint",
+        "line": 7,
+        "rule": "dangerous-default-value",
+        "category": "logic",
+        "message": "Dangerous default value [] as argument"
+      }
+    ]
+  }
+]

@@ -1,28 +1,36 @@
 [
   {
-    "relevant_file": "code.py",
-    "issue_header": "Potential Off-by-One Error",
-    "issue_content": "The paginate function does not handle the case when there are less than page_size items left at the end of a page. It will return extra items beyond the requested page.",
-    "start_line": 2,
+    "relevant_file": "code.py\n",
+    "issue_header": "Off\u2011by\u2011one Slice\n",
+    "issue_content": "The pagination function returns `items[start:end + 1]`. Because Python slice end indices are exclusive, adding 1 returns one extra element per page, which is unintended and can expose out\u2011of\u2011range data.\n",
+    "start_line": 4,
     "end_line": 4,
-    "existing_code": "start = page * page_size end = start + page_size",
-    "improved_code": "start = page * page_size end = min(start + page_size, len(items))",
+    "existing_code": "return items[start:end + 1]\n",
+    "improved_code": "return items[start:end]\n",
     "location_only": "unconfirmed",
     "location_keyword": "unconfirmed",
     "three_way": "unverifiable",
     "evidence": []
   },
   {
-    "relevant_file": "code.py",
-    "issue_header": "Unused Variable",
-    "issue_content": "The variable 'end' in the add_tag function is assigned a value but never used.",
-    "start_line": 3,
-    "end_line": 3,
-    "existing_code": "end = None",
-    "improved_code": "end = None",
-    "location_only": "unconfirmed",
-    "location_keyword": "unconfirmed",
-    "three_way": "refuted",
-    "evidence": []
+    "relevant_file": "code.py\n",
+    "issue_header": "Mutable Default Argument\n",
+    "issue_content": "Using a mutable default (`tags=[]`) causes the same list to be shared across calls, leading to unexpected accumulation of tags.\n",
+    "start_line": 7,
+    "end_line": 8,
+    "existing_code": "def add_tag(tag, tags=[]):\n    tags.append(tag)\n",
+    "improved_code": "def add_tag(tag, tags=None):\n    if tags is None:\n        tags = []\n    tags.append(tag)\n",
+    "location_only": "confirmed",
+    "location_keyword": "confirmed",
+    "three_way": "confirmed",
+    "evidence": [
+      {
+        "tool": "pylint",
+        "line": 7,
+        "rule": "dangerous-default-value",
+        "category": "logic",
+        "message": "Dangerous default value [] as argument"
+      }
+    ]
   }
 ]

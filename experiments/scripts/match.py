@@ -41,8 +41,7 @@ def refuted(text, tree):
 
 out_dir = pathlib.Path('experiments/matched'); out_dir.mkdir(exist_ok=True)
 totals = collections.Counter()
-for n in range(1, 7):
-    s = f's00{n}'
+for s in sorted(x.name for x in __import__('pathlib').Path('experiments/samples').iterdir() if x.is_dir()):
     tree = ast.parse(open(f'experiments/samples/{s}/code.py').read())
     flags = json.load(open(f'experiments/static/{s}_normalized.json'))
     for r in (1, 2, 3):

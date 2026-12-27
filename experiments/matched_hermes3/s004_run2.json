@@ -1,0 +1,51 @@
+[
+  {
+    "relevant_file": "code.py",
+    "issue_header": "Incorrect function signature",
+    "issue_content": "The count_items function should take a list of items as its only parameter, not the current string.",
+    "start_line": 12,
+    "end_line": 12,
+    "existing_code": "len(items) + \"0\"",
+    "improved_code": "len(items)",
+    "location_only": "confirmed",
+    "location_keyword": "confirmed",
+    "three_way": "confirmed",
+    "evidence": [
+      {
+        "tool": "mypy",
+        "line": 12,
+        "rule": "operator",
+        "category": "type_api",
+        "message": "Unsupported operand types for + (\"int\" and \"str\")"
+      }
+    ]
+  },
+  {
+    "relevant_file": "code.py",
+    "issue_header": "Incorrect os.path.join usage",
+    "issue_content": "The os.path.join function should be used with two arguments, not three. The current path construction is incorrect.",
+    "start_line": 6,
+    "end_line": 6,
+    "existing_code": "os.path.joinn(os.getcwd(), path)",
+    "improved_code": "os.path.join(os.getcwd(), path)",
+    "location_only": "confirmed",
+    "location_keyword": "confirmed",
+    "three_way": "confirmed",
+    "evidence": [
+      {
+        "tool": "pylint",
+        "line": 6,
+        "rule": "no-member",
+        "category": "type_api",
+        "message": "Module 'posixpath' has no 'joinn' member; maybe 'join'?"
+      },
+      {
+        "tool": "mypy",
+        "line": 6,
+        "rule": "attr-defined",
+        "category": "type_api",
+        "message": "Module has no attribute \"joinn\"; maybe \"join\"?"
+      }
+    ]
+  }
+]

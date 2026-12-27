@@ -1,0 +1,54 @@
+[32m2026-12-27 01:52:40.463 +05:30[0m | [33m[1mWARNING [0m | [36mpr_agent.custom_merge_loader[0m:[36mload[0m:[36m67[0m - [33m[1mSettings file not found: /Users/faraz/pr-agent-grounding/pr_agent/settings/.secrets.toml. Skipping it.[0m
+[32m2026-12-27 01:52:40.463 +05:30[0m | [33m[1mWARNING [0m | [36mpr_agent.custom_merge_loader[0m:[36mload[0m:[36m67[0m - [33m[1mSettings file not found: /Users/faraz/pr-agent-grounding/pr_agent/settings_prod/.secrets.toml. Skipping it.[0m
+[32m2026-12-27 01:52:40.515 +05:30[0m | [33m[1mWARNING [0m | [36mpr_agent.algo.repo_context[0m:[36m_provider_supports_repo_context[0m:[36m160[0m - [33m[1mrepo_context_files is configured, but PlainDiffGitProvider does not support repository file fetching; skipping repo context[0m
+[32m2026-12-27 01:52:40.517 +05:30[0m | [1mINFO    [0m | [36mpr_agent.commands.pr_reviewer[0m:[36m_run_review[0m:[36m891[0m - [1mReviewing PR: local_diff ...[0m
+[32m2026-12-27 01:52:40.616 +05:30[0m | [1mINFO    [0m | [36mpr_agent.algo.pr_processing[0m:[36mget_pr_diff[0m:[36m279[0m - [1mPR main language: Python[0m
+[32m2026-12-27 01:52:40.616 +05:30[0m | [1mINFO    [0m | [36mpr_agent.algo.pr_processing[0m:[36mget_pr_diff[0m:[36m301[0m - [1mTokens: 1844, total tokens under limit: 32768, returning full diff.[0m
+[32m2026-12-27 01:52:40.627 +05:30[0m | [1mINFO    [0m | [36mpr_agent.algo.ai_handlers.litellm_ai_handler[0m:[36m_chat_completion_with_retry[0m:[36m3571[0m - [1mAdding reasoning_effort with value medium to model groq/openai/gpt-oss-120b.[0m
+[32m2026-12-27 01:52:40.852 +05:30[0m | [31m[1mERROR   [0m | [36mpr_agent.algo.ai_handlers.litellm_ai_handler[0m:[36m_chat_completion_with_retry[0m:[36m3759[0m - [31m[1mRate limit error during LLM inference: litellm.RateLimitError: RateLimitError: GroqException - {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kpfa68tzf3mr5ytny60262rf` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5782, Requested 3020. Please try again in 6.015s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}}
+[0m
+[32m2026-12-27 01:52:47.855 +05:30[0m | [1mINFO    [0m | [36mpr_agent.algo.ai_handlers.litellm_ai_handler[0m:[36m_chat_completion_with_retry[0m:[36m3571[0m - [1mAdding reasoning_effort with value medium to model groq/openai/gpt-oss-120b.[0m
+[32m2026-12-27 01:52:47.932 +05:30[0m | [31m[1mERROR   [0m | [36mpr_agent.algo.ai_handlers.litellm_ai_handler[0m:[36m_chat_completion_with_retry[0m:[36m3759[0m - [31m[1mRate limit error during LLM inference: litellm.RateLimitError: RateLimitError: GroqException - {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kpfa68tzf3mr5ytny60262rf` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4838, Requested 3359. Please try again in 1.4775s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}}
+[0m
+[32m2026-12-27 01:52:49.935 +05:30[0m | [1mINFO    [0m | [36mpr_agent.algo.ai_handlers.litellm_ai_handler[0m:[36m_chat_completion_with_retry[0m:[36m3571[0m - [1mAdding reasoning_effort with value medium to model groq/openai/gpt-oss-120b.[0m
+[32m2026-12-27 01:52:51.403 +05:30[0m | [1mINFO    [0m | [36mpr_agent.commands.pr_reviewer[0m:[36m_publish_key_issues_as_inline_comments[0m:[36m2618[0m - [1mInline key-issue publishing is not verifiable for this provider; keeping findings in the review summary[0m
+## PR Reviewer Guide 🔍
+
+Here are some key observations to aid the review process:
+
+<table>
+<tr><td>⏱️&nbsp;<strong>Estimated effort to review</strong>: 2 🔵🔵⚪⚪⚪</td></tr>
+<tr><td>🧪&nbsp;<strong>No relevant tests</strong></td></tr>
+<tr><td>🔒&nbsp;<strong>No security concerns identified</strong></td></tr>
+<tr><td>⚡&nbsp;<strong>Recommended focus areas for review</strong><br><br>
+
+<strong>Mutable Default Argument</strong><br>The function `add_tag` uses a mutable list as a default value (`tags=[]`). This list is created once at function definition time and then shared across all calls, causing tags to accumulate unintentionally between invocations.
+
+<details><summary>Suggested fix</summary>
+
+```text
+def add_tag(tag, tags=None):
+    if tags is None:
+        tags = []
+    tags.append(tag)
+    return tags
+```
+
+</details>
+
+<strong>Off-by-One Slice</strong><br>The `paginate` function returns `items[start:end + 1]`, which includes one element beyond the intended page size, leading to an off‑by‑one error and potentially returning more items than requested.
+
+<details><summary>Suggested fix</summary>
+
+```text
+def paginate(items, page, page_size):
+    start = page * page_size
+    end = start + page_size
+    return items[start:end]
+```
+
+</details>
+
+</td></tr>
+</table>
+

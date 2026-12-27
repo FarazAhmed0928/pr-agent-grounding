@@ -1,0 +1,28 @@
+[
+  {
+    "relevant_file": "code.py\n",
+    "issue_header": "Possible Bug\n",
+    "issue_content": "The function accesses `item[\"price\"]` directly. If a cart item dictionary is missing the `price` key, a `KeyError` is raised, breaking the whole calculation. This can happen with malformed input data.\n",
+    "start_line": 31,
+    "end_line": 33,
+    "existing_code": "price = item[\"price\"]\nquantity = item.get(\"quantity\", 1)\n",
+    "improved_code": "price = item.get(\"price\")\nif price is None:\n    raise ValueError(\"Each item must contain a 'price' field.\")\nquantity = item.get(\"quantity\", 1)\n",
+    "location_only": "unconfirmed",
+    "location_keyword": "unconfirmed",
+    "three_way": "unverifiable",
+    "evidence": []
+  },
+  {
+    "relevant_file": "code.py\n",
+    "issue_header": "Possible Bug\n",
+    "issue_content": "The code assumes `price` and `quantity` are numeric. If either is a non\u2011numeric type (e.g., a string), the comparisons and arithmetic will raise a `TypeError`. Input validation should enforce numeric types before using them.\n",
+    "start_line": 34,
+    "end_line": 37,
+    "existing_code": "if price < 0 or quantity < 0:\n    raise ValueError(\"Item price and quantity must be non-negative.\")\nsubtotal += price * quantity\n",
+    "improved_code": "if not isinstance(price, (int, float)):\n    raise TypeError(\"Item price must be a number.\")\nif not isinstance(quantity, (int, float)):\n    raise TypeError(\"Item quantity must be a number.\")\nif price < 0 or quantity < 0:\n    raise ValueError(\"Item price and quantity must be non-negative.\")\nsubtotal += price * quantity\n",
+    "location_only": "unconfirmed",
+    "location_keyword": "unconfirmed",
+    "three_way": "unverifiable",
+    "evidence": []
+  }
+]

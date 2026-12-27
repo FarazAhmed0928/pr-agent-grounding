@@ -1,0 +1,1 @@
+{"file": "experiments/samples/g016/code.py", "line": 17, "column": 18, "end_line": 17, "end_column": 27, "message": "Need type annotation for \"word_counts\"", "hint": null, "code": "var-annotated", "severity": "error"}

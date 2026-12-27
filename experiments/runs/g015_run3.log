@@ -1,0 +1,42 @@
+[32m2026-12-27 01:54:39.638 +05:30[0m | [33m[1mWARNING [0m | [36mpr_agent.custom_merge_loader[0m:[36mload[0m:[36m67[0m - [33m[1mSettings file not found: /Users/faraz/pr-agent-grounding/pr_agent/settings/.secrets.toml. Skipping it.[0m
+[32m2026-12-27 01:54:39.638 +05:30[0m | [33m[1mWARNING [0m | [36mpr_agent.custom_merge_loader[0m:[36mload[0m:[36m67[0m - [33m[1mSettings file not found: /Users/faraz/pr-agent-grounding/pr_agent/settings_prod/.secrets.toml. Skipping it.[0m
+[32m2026-12-27 01:54:39.691 +05:30[0m | [33m[1mWARNING [0m | [36mpr_agent.algo.repo_context[0m:[36m_provider_supports_repo_context[0m:[36m160[0m - [33m[1mrepo_context_files is configured, but PlainDiffGitProvider does not support repository file fetching; skipping repo context[0m
+[32m2026-12-27 01:54:39.693 +05:30[0m | [1mINFO    [0m | [36mpr_agent.commands.pr_reviewer[0m:[36m_run_review[0m:[36m891[0m - [1mReviewing PR: local_diff ...[0m
+[32m2026-12-27 01:54:39.793 +05:30[0m | [1mINFO    [0m | [36mpr_agent.algo.pr_processing[0m:[36mget_pr_diff[0m:[36m279[0m - [1mPR main language: Python[0m
+[32m2026-12-27 01:54:39.793 +05:30[0m | [1mINFO    [0m | [36mpr_agent.algo.pr_processing[0m:[36mget_pr_diff[0m:[36m301[0m - [1mTokens: 2372, total tokens under limit: 32768, returning full diff.[0m
+[32m2026-12-27 01:54:39.804 +05:30[0m | [1mINFO    [0m | [36mpr_agent.algo.ai_handlers.litellm_ai_handler[0m:[36m_chat_completion_with_retry[0m:[36m3571[0m - [1mAdding reasoning_effort with value medium to model groq/openai/gpt-oss-120b.[0m
+[32m2026-12-27 01:54:40.035 +05:30[0m | [31m[1mERROR   [0m | [36mpr_agent.algo.ai_handlers.litellm_ai_handler[0m:[36m_chat_completion_with_retry[0m:[36m3759[0m - [31m[1mRate limit error during LLM inference: litellm.RateLimitError: RateLimitError: GroqException - {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kpfa68tzf3mr5ytny60262rf` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5150, Requested 3547. Please try again in 5.2275s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}}
+[0m
+[32m2026-12-27 01:54:46.039 +05:30[0m | [1mINFO    [0m | [36mpr_agent.algo.ai_handlers.litellm_ai_handler[0m:[36m_chat_completion_with_retry[0m:[36m3571[0m - [1mAdding reasoning_effort with value medium to model groq/openai/gpt-oss-120b.[0m
+[32m2026-12-27 01:54:48.225 +05:30[0m | [1mINFO    [0m | [36mpr_agent.commands.pr_reviewer[0m:[36m_publish_key_issues_as_inline_comments[0m:[36m2618[0m - [1mInline key-issue publishing is not verifiable for this provider; keeping findings in the review summary[0m
+## PR Reviewer Guide 🔍
+
+Here are some key observations to aid the review process:
+
+<table>
+<tr><td>⏱️&nbsp;<strong>Estimated effort to review</strong>: 2 🔵🔵⚪⚪⚪</td></tr>
+<tr><td>🧪&nbsp;<strong>No relevant tests</strong></td></tr>
+<tr><td>🔒&nbsp;<strong>Security concerns</strong><br><br>
+
+<strong>CSV injection:</strong><br> Writing untrusted data to CSV without sanitisation can allow spreadsheet software to execute malicious formulas. The code now sanitises values that start with '=', '+', '-', or '@' before writing them.</td></tr>
+<tr><td>⚡&nbsp;<strong>Recommended focus areas for review</strong><br><br>
+
+<strong>CSV Injection</strong><br>The function writes values from the fetched JSON directly to a CSV file. If any value begins with '=', '+', '-', or '@', spreadsheet programs may treat it as a formula, enabling CSV injection attacks. This can be triggered by a malicious JSON field containing such a leading character.
+
+<details><summary>Suggested fix</summary>
+
+```text
+def _sanitize_csv(value):
+    if isinstance(value, str) and value and value[0] in ('=', '+', '-', '@'):
+        return "'" + value
+    return value
+
+row = {field: _sanitize_csv(get_nested_value(item, field)) for field in fields}
+writer.writerow(row)
+```
+
+</details>
+
+</td></tr>
+</table>
+

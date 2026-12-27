@@ -1,0 +1,15 @@
+[
+  {
+    "relevant_file": "code.py\n",
+    "issue_header": "Possible Bug\n",
+    "issue_content": "The function accesses `item[\"price\"]` directly. If an item dictionary lacks the required 'price' key, a `KeyError` is raised, which is not documented (the docstring only mentions `ValueError`). This can cause unexpected crashes for malformed input.\n",
+    "start_line": 31,
+    "end_line": 31,
+    "existing_code": "price = item[\"price\"]\n",
+    "improved_code": "price = item.get(\"price\")\nif price is None:\n    raise ValueError(\"Item must contain a 'price' field.\")\n",
+    "location_only": "unconfirmed",
+    "location_keyword": "unconfirmed",
+    "three_way": "unverifiable",
+    "evidence": []
+  }
+]

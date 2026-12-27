@@ -1,1 +1,36 @@
-[]
+[
+  {
+    "relevant_file": "code.py\n",
+    "issue_header": "Unused Variable\n",
+    "issue_content": "The variable `unused_value` is assigned but never used, which adds dead code and may confuse readers or waste resources.\n",
+    "start_line": 8,
+    "end_line": 8,
+    "existing_code": "unused_value = 42\n",
+    "improved_code": "# unused_value removed \u2013 not needed\n",
+    "location_only": "unconfirmed",
+    "location_keyword": "unconfirmed",
+    "three_way": "unverifiable",
+    "evidence": []
+  },
+  {
+    "relevant_file": "code.py\n",
+    "issue_header": "Logical Bug\n",
+    "issue_content": "The condition `if flag == True:` only matches the literal boolean `True`. Truthy values such as `1` or non\u2011empty strings will be treated as false, which is likely unintended.\n",
+    "start_line": 10,
+    "end_line": 10,
+    "existing_code": "if flag == True:\n",
+    "improved_code": "if flag:\n",
+    "location_only": "confirmed",
+    "location_keyword": "confirmed",
+    "three_way": "confirmed",
+    "evidence": [
+      {
+        "tool": "pylint",
+        "line": 10,
+        "rule": "singleton-comparison",
+        "category": "style",
+        "message": "Comparison 'flag == True' should be 'flag is True' if checking for the singleton value True, or 'flag' if testing for truthiness"
+      }
+    ]
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "relevant_file": "code.py",
+    "issue_header": "Possible SQL injection vulnerability",
+    "issue_content": "The get_user function directly incorporates user input into a SQL query without proper sanitization. This could allow an attacker to inject malicious SQL code and potentially access or modify database records they are not authorized for.",
+    "start_line": 5,
+    "end_line": 6,
+    "existing_code": "cursor = conn.execute(\"SELECT * FROM users WHERE name = ?\", (name,))",
+    "improved_code": "cursor = conn.execute(\"SELECT * FROM users WHERE name = ? LIMIT 1\", (name,))",
+    "location_only": "unconfirmed",
+    "location_keyword": "unconfirmed",
+    "three_way": "unverifiable",
+    "evidence": []
+  },
+  {
+    "relevant_file": "code.py",
+    "issue_header": "Sensitive information exposure",
+    "issue_content": "The get_api_key function retrieves and returns the API_KEY environment variable directly. This could expose the API key to anyone who has access to the running process or can read its environment.",
+    "start_line": 10,
+    "end_line": 12,
+    "existing_code": "return key",
+    "improved_code": "return os.environ.get(\"API_KEY\", \"your-default-key\")",
+    "location_only": "unconfirmed",
+    "location_keyword": "unconfirmed",
+    "three_way": "unverifiable",
+    "evidence": []
+  }
+]

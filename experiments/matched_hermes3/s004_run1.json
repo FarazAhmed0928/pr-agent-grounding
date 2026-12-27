@@ -1,0 +1,58 @@
+[
+  {
+    "relevant_file": "code.py",
+    "issue_header": "Incorrectly joined path",
+    "issue_content": "The function load_config() incorrectly joins the path using os.path.joinn(), which doesn't exist. This will result in an incorrect file path being used when loading the config.",
+    "start_line": 6,
+    "end_line": 8,
+    "existing_code": "full_path = os.path.joinn(os.getcwd(), path)",
+    "improved_code": "full_path = os.path.join(os.getcwd(), path)",
+    "location_only": "confirmed",
+    "location_keyword": "confirmed",
+    "three_way": "confirmed",
+    "evidence": [
+      {
+        "tool": "pylint",
+        "line": 6,
+        "rule": "no-member",
+        "category": "type_api",
+        "message": "Module 'posixpath' has no 'joinn' member; maybe 'join'?"
+      },
+      {
+        "tool": "mypy",
+        "line": 6,
+        "rule": "attr-defined",
+        "category": "type_api",
+        "message": "Module has no attribute \"joinn\"; maybe \"join\"?"
+      },
+      {
+        "tool": "mypy",
+        "line": 8,
+        "rule": "arg-type",
+        "category": "type_api",
+        "message": "Argument 1 to \"loads\" has incompatible type \"TextIOWrapper[_WrappedBuffer]\"; expected \"str | bytes | bytearray\""
+      }
+    ]
+  },
+  {
+    "relevant_file": "code.py",
+    "issue_header": "Incorrect count function",
+    "issue_content": "The count_items() function incorrectly returns a string instead of an integer. This will likely cause issues when trying to use the returned value as a number.",
+    "start_line": 12,
+    "end_line": 12,
+    "existing_code": "return len(items) + \"0\"",
+    "improved_code": "return len(items)",
+    "location_only": "confirmed",
+    "location_keyword": "confirmed",
+    "three_way": "confirmed",
+    "evidence": [
+      {
+        "tool": "mypy",
+        "line": 12,
+        "rule": "operator",
+        "category": "type_api",
+        "message": "Unsupported operand types for + (\"int\" and \"str\")"
+      }
+    ]
+  }
+]

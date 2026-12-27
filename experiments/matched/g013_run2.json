@@ -1,0 +1,15 @@
+[
+  {
+    "relevant_file": "code.py\n",
+    "issue_header": "Possible Bug\n",
+    "issue_content": "The sanitization routine does not reject Windows reserved device names (e.g., \"CON\", \"PRN\"). After stripping unsafe characters, such names would be accepted and later cause OS errors when the file is created. This can break the upload flow for users providing those filenames.\n",
+    "start_line": 14,
+    "end_line": 14,
+    "existing_code": "name = re.sub(r\"[^A-Za-z0-9._-]\", \"_\", name).strip(\"._\")\n",
+    "improved_code": "name = re.sub(r\"[^A-Za-z0-9._-]\", \"_\", name).strip(\"._\")\nif name.upper() in {\n    \"CON\", \"PRN\", \"AUX\", \"NUL\",\n    \"COM1\", \"COM2\", \"COM3\", \"COM4\", \"COM5\", \"COM6\", \"COM7\", \"COM8\", \"COM9\",\n    \"LPT1\", \"LPT2\", \"LPT3\", \"LPT4\", \"LPT5\", \"LPT6\", \"LPT7\", \"LPT8\", \"LPT9\"\n}:\n    raise ValueError(\"Invalid filename: reserved device name.\")\n",
+    "location_only": "unconfirmed",
+    "location_keyword": "unconfirmed",
+    "three_way": "unverifiable",
+    "evidence": []
+  }
+]

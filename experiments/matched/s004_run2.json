@@ -1,33 +1,12 @@
 [
   {
-    "relevant_file": "code.py",
-    "issue_header": "Incorrect function signature",
-    "issue_content": "The count_items function should take a list of items as its only parameter, not the current string.",
-    "start_line": 12,
-    "end_line": 12,
-    "existing_code": "len(items) + \"0\"",
-    "improved_code": "len(items)",
-    "location_only": "confirmed",
-    "location_keyword": "confirmed",
-    "three_way": "confirmed",
-    "evidence": [
-      {
-        "tool": "mypy",
-        "line": 12,
-        "rule": "operator",
-        "category": "type_api",
-        "message": "Unsupported operand types for + (\"int\" and \"str\")"
-      }
-    ]
-  },
-  {
-    "relevant_file": "code.py",
-    "issue_header": "Incorrect os.path.join usage",
-    "issue_content": "The os.path.join function should be used with two arguments, not three. The current path construction is incorrect.",
+    "relevant_file": "code.py\n",
+    "issue_header": "Possible Bug\n",
+    "issue_content": "The function `load_config` uses `os.path.joinn`, which does not exist. This raises an `AttributeError` at runtime, preventing the configuration file from being located.\n",
     "start_line": 6,
     "end_line": 6,
-    "existing_code": "os.path.joinn(os.getcwd(), path)",
-    "improved_code": "os.path.join(os.getcwd(), path)",
+    "existing_code": "full_path = os.path.joinn(os.getcwd(), path)\n",
+    "improved_code": "full_path = os.path.join(os.getcwd(), path)\n",
     "location_only": "confirmed",
     "location_keyword": "confirmed",
     "three_way": "confirmed",
@@ -45,6 +24,48 @@
         "rule": "attr-defined",
         "category": "type_api",
         "message": "Module has no attribute \"joinn\"; maybe \"join\"?"
+      }
+    ]
+  },
+  {
+    "relevant_file": "code.py\n",
+    "issue_header": "Possible Bug\n",
+    "issue_content": "`json.loads` expects a string, but a file handle is passed. This raises a `TypeError`. Use `json.load` to parse directly from the file object.\n",
+    "start_line": 8,
+    "end_line": 8,
+    "existing_code": "return json.loads(handle)\n",
+    "improved_code": "return json.load(handle)\n",
+    "location_only": "confirmed",
+    "location_keyword": "confirmed",
+    "three_way": "confirmed",
+    "evidence": [
+      {
+        "tool": "mypy",
+        "line": 8,
+        "rule": "arg-type",
+        "category": "type_api",
+        "message": "Argument 1 to \"loads\" has incompatible type \"TextIOWrapper[_WrappedBuffer]\"; expected \"str | bytes | bytearray\""
+      }
+    ]
+  },
+  {
+    "relevant_file": "code.py\n",
+    "issue_header": "Possible Bug\n",
+    "issue_content": "`count_items` returns `len(items) + \"0\"`, mixing an integer with a string, which triggers a `TypeError`. The function should return an integer count.\n",
+    "start_line": 12,
+    "end_line": 12,
+    "existing_code": "return len(items) + \"0\"\n",
+    "improved_code": "return len(items)\n",
+    "location_only": "confirmed",
+    "location_keyword": "confirmed",
+    "three_way": "confirmed",
+    "evidence": [
+      {
+        "tool": "mypy",
+        "line": 12,
+        "rule": "operator",
+        "category": "type_api",
+        "message": "Unsupported operand types for + (\"int\" and \"str\")"
       }
     ]
   }

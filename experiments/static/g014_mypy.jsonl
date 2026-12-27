@@ -1,0 +1,1 @@
+{"file": "experiments/samples/g014/code.py", "line": 56, "column": 33, "end_line": 56, "end_column": 37, "message": "Argument 1 to \"calculate_cart_total\" has incompatible type \"list[dict[str, object]]\"; expected \"Iterable[Mapping[str, float | int]]\"", "hint": null, "code": "arg-type", "severity": "error"}

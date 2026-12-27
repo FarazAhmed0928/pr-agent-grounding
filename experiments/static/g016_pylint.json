@@ -1,0 +1,15 @@
+[
+    {
+        "type": "convention",
+        "module": "code",
+        "obj": "",
+        "line": 1,
+        "column": 0,
+        "endLine": null,
+        "endColumn": null,
+        "path": "experiments/samples/g016/code.py",
+        "symbol": "missing-module-docstring",
+        "message": "Missing module docstring",
+        "message-id": "C0114"
+    }
+]

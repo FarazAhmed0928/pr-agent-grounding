@@ -1,0 +1,36 @@
+[
+  {
+    "relevant_file": "code.py",
+    "issue_header": "SQL Injection Risk",
+    "issue_content": "The PR introduces a vulnerability in the 'get_user' function by directly including user input in an SQL query string. This allows for potential SQL injection attacks if a malicious user enters crafted input values.",
+    "start_line": 6,
+    "end_line": 6,
+    "existing_code": "query = f\"SELECT * FROM users WHERE name = '{name}'\"\n",
+    "improved_code": "query = \"SELECT * FROM users WHERE name = ?\"\nreturn conn.execute(query, (name,))\n",
+    "location_only": "confirmed",
+    "location_keyword": "confirmed",
+    "three_way": "confirmed",
+    "evidence": [
+      {
+        "tool": "bandit",
+        "line": 6,
+        "rule": "B608",
+        "category": "security",
+        "message": "Possible SQL injection vector through string-based query construction."
+      }
+    ]
+  },
+  {
+    "relevant_file": "code.py",
+    "issue_header": "Sensitive Information Exposure",
+    "issue_content": "The PR stores an API key directly in the source code. This exposes the key if the code is publicly available or accessed by unauthorized parties.",
+    "start_line": 3,
+    "end_line": 3,
+    "existing_code": "API_KEY = \"sk-live-12345\"\n",
+    "improved_code": "API_KEY = \"your-secret-key\"\nos.environ['API_KEY'] = \"sk-live-12345\" # Use environment variables for production\n",
+    "location_only": "unconfirmed",
+    "location_keyword": "unconfirmed",
+    "three_way": "unverifiable",
+    "evidence": []
+  }
+]

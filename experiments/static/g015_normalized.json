@@ -1,0 +1,9 @@
+[
+  {
+    "tool": "bandit",
+    "line": 26,
+    "rule": "B310",
+    "category": "security",
+    "message": "Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected."
+  }
+]
