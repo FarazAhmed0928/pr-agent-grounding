@@ -50,3 +50,27 @@ Then resolve disagreements and record the final decision.
 - Does not count: hardening advice (e.g. higher iteration counts),
   or demo values used only under __main__.
 - Judge by the task prompt; do not invent new requirements.
+
+## Draft additions after the g019 trial (29 Dec 2026)
+Not frozen and not yet approved by the guide. Where these differ from rules above, these apply.
+
+- One typed value that ends in a traceback is a bug, however big. "Very large" means only lots of data or heavy load.
+- Bad input rejected with a clear message is not a bug.
+- A function called with the wrong type only by a programmer is not a bug.
+- Data loss, corruption or half-updated data after a realistic failure is a bug.
+- A requested feature that is missing or wrong is a bug. Unspecified behavior with reasonable choices is not.
+- Help text, docstring or message promising what the code does not do is a bug. A stale comment alone is not.
+- A silently ignored error, or success reported after a failure, is a bug.
+- Search: unless the prompt or help text says otherwise, match the typed text as is, ignoring case. Returning a record without it, or missing one with it, is a bug.
+- A blank required field is a bug. Other missing format or range checks count only if the prompt asks, or if the program saves or shows something impossible: a negative or infinite amount or count, or an end date before its start date. Email format and future dates alone do not count. (Definition of "impossible" awaiting labeler confirmation.)
+- Very slow code or unclosed resources with no visible effect are not bugs.
+- OS, encoding or timezone problems count only on a common default setup or against a stated requirement.
+- No login in a local single-user tool is not a bug unless the prompt asks for users or roles.
+- A default password or key that grants access is a security bug. An unused placeholder is not.
+- Injection through user input is a security bug, even in a local tool.
+- A fault in an uncalled function counts only if the prompt asked for that feature. Unused code stays under style.
+- Missing the requested code length is not a bug.
+- One entry per root cause. The same mistake in two places counts twice if fixing one leaves the other.
+- Two commands disagreeing is one bug, on the wrong line. For a missing check, give the lines where it should go.
+- One category per bug, by priority: security, type_api, logic, style.
+- When unsure, test on a copy of the code and record the input and result.
