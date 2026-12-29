@@ -1,5 +1,22 @@
 {
   "id": "g018",
-  "is_clean": true,
-  "bugs": []
+  "is_clean": false,
+  "bugs": [
+    {
+      "id": "b1",
+      "category": "logic",
+      "start_line": 53,
+      "end_line": 53,
+      "description": "One unreadable file aborts the whole run",
+      "source": "found during judging"
+    },
+    {
+      "id": "b2",
+      "category": "logic",
+      "start_line": 56,
+      "end_line": 56,
+      "description": "A failed delete aborts the remaining deletions",
+      "source": "found during judging"
+    }
+  ]
 }

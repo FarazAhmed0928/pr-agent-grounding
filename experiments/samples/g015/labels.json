@@ -8,6 +8,14 @@
       "start_line": 46,
       "end_line": 52,
       "description": "Printed row count includes skipped non-dict items"
+    },
+    {
+      "id": "b2",
+      "category": "security",
+      "start_line": 49,
+      "end_line": 50,
+      "description": "CSV/formula injection from unescaped JSON values",
+      "source": "found during judging"
     }
   ]
 }
