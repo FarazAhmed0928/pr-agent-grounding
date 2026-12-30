@@ -1,5 +1,5 @@
-# Labeling guideline (DRAFT v0.2, 30 Dec 2026)
-Not frozen and not yet approved by the guide. Revised after the g019 and g020 development trials.
+# Labeling guideline (v1.0, frozen 30 Dec 2026)
+Approved by the guide. Revised after the g019 and g020 development trials.
 
 ## 1. What counts as a bug
 Code that is wrong or unsafe in a way you can point to on specific lines. For logic and
